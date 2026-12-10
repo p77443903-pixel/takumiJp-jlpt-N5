@@ -1,1 +1,265 @@
-PLACEHOLDER_FULL_INDEX
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKUMI_JP · JLPT N5 Audio Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoJp: '#233352',
+            indigoJpDark: '#17233a',
+            washi: '#fdfbf5',
+            sakura: '#c94a63',
+            sakuraSoft: '#fdf0f3',
+            goldJp: '#b58124',
+            goldSoft: '#fbf5e6',
+            borderSubtle: '#e5dfd1',
+            ink: '#1e2430',
+            muted: '#646e82'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            jp: ['"Noto Sans JP"', '"Hiragino Sans"', 'Meiryo', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 2px 10px -2px rgba(35, 51, 82, 0.06), 0 1px 3px rgba(35, 51, 82, 0.04)',
+            editorialHover: '0 10px 24px -8px rgba(35, 51, 82, 0.14), 0 2px 6px rgba(35, 51, 82, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fdfbf5;
+      color: #1e2430;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-washi text-ink antialiased">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 border-b border-borderSubtle bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigoJp font-jp text-lg font-bold text-white shadow-sm">
+          匠
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="truncate text-sm font-extrabold tracking-tight text-indigoJp sm:text-base">TAKUMI_JP · N5 Audio</h1>
+            <span class="hidden rounded-md bg-sakuraSoft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sakura sm:inline-block">Book Edition</span>
+          </div>
+          <p class="truncate text-[11px] text-muted">Native Audio · Kana · Shadowing · Dictation · Quiz</p>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <div id="header-progress-pill" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-washi px-2.5 py-1.5 text-xs font-bold text-indigoJp">
+          <span class="text-goldJp">★</span><span>0/0 (0%)</span>
+        </div>
+        <button id="copy-qr-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigoJp/20 bg-indigoJp/5 px-2.5 py-1.5 text-xs font-semibold text-indigoJp transition hover:bg-indigoJp hover:text-white" title="Copy current deep-link URL for Book QR Code">
+          <span>🔗</span><span id="copy-qr-label">QR Link</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Tablet Tab Bar -->
+    <div class="hidden border-t border-borderSubtle/70 bg-white/80 sm:block">
+      <nav id="top-nav" class="no-scrollbar mx-auto flex max-w-5xl items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6" aria-label="Primary sections"></nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="mx-auto max-w-5xl px-4 pb-24 pt-5 sm:px-6 sm:pb-12 sm:pt-6"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 gap-1 border-t border-borderSubtle bg-white/95 px-2 py-1.5 backdrop-blur-md sm:hidden" aria-label="Mobile sections"></nav>
+
+<script>
+const KANA_DATA = {
+  vowels: ['a', 'i', 'u', 'e', 'o'],
+  rows: [
+    {
+      rowLabel: 'a',
+      cells: [
+        { id: 'kana_a', h: 'あ', k: 'ア', r: 'a', tip: 'Hindi "अ/आ" ke beech ka saaf "aa" sound (jaise "car" ka a).' },
+        { id: 'kana_i', h: 'い', k: 'イ', r: 'i', tip: 'Chhota aur crisp "ee" (jaise "eat" me, par chhota).' },
+        { id: 'kana_u', h: 'う', k: 'ウ', r: 'u', tip: 'Lips ko zyada gol kiye bina halka "oo" (jaise "put").' },
+        { id: 'kana_e', h: 'え', k: 'エ', r: 'e', tip: 'Hindi "ए" jaisa saaf sound (jaise "pet").' },
+        { id: 'kana_o', h: 'お', k: 'オ', r: 'o', tip: 'Saaf "ओ" sound, bilkul gol aur short.' }
+      ]
+    },
+    {
+      rowLabel: 'k',
+      cells: [
+        { id: 'kana_ka', h: 'か', k: 'カ', r: 'ka', tip: 'Hindi "क + आ" = ka.' },
+        { id: 'kana_ki', h: 'き', k: 'キ', r: 'ki', tip: 'Hindi "की" (short) = ki.' },
+        { id: 'kana_ku', h: 'く', k: 'ク', r: 'ku', tip: 'Hindi "कु" = ku.' },
+        { id: 'kana_ke', h: 'け', k: 'ケ', r: 'ke', tip: 'Hindi "के" = ke.' },
+        { id: 'kana_ko', h: 'こ', k: 'コ', r: 'ko', tip: 'Hindi "को" = ko.' }
+      ]
+    },
+    {
+      rowLabel: 's',
+      cells: [
+        { id: 'kana_sa', h: 'さ', k: 'サ', r: 'sa', tip: 'Hindi "स" = sa.' },
+        { id: 'kana_shi', h: 'し', k: 'シ', r: 'shi', tip: '"si" nahi, "shi" (शी) bola jata hai.' },
+        { id: 'kana_su', h: 'す', k: 'ス', r: 'su', tip: 'Hindi "सु", kai baar word ke end me halka silent (desu -> des).' },
+        { id: 'kana_se', h: 'せ', k: 'セ', r: 'se', tip: 'Hindi "से" = se.' },
+        { id: 'kana_so', h: 'そ', k: 'ソ', r: 'so', tip: 'Hindi "सो" = so.' }
+      ]
+    },
+    {
+      rowLabel: 't',
+      cells: [
+        { id: 'kana_ta', h: 'た', k: 'タ', r: 'ta', tip: 'Soft "त" (English "t" aur Hindi "त" ke beech).' },
+        { id: 'kana_chi', h: 'ち', k: 'チ', r: 'chi', tip: '"ti" nahi, "chi" (ची) bola jata hai.' },
+        { id: 'kana_tsu', h: 'つ', k: 'ツ', r: 'tsu', tip: '"cats" ke end me jo "ts" aata hai + u = tsu.' },
+        { id: 'kana_te', h: 'て', k: 'テ', r: 'te', tip: 'Soft "ते" = te.' },
+        { id: 'kana_to', h: 'と', k: 'ト', r: 'to', tip: 'Soft "तो" = to.' }
+      ]
+    },
+    {
+      rowLabel: 'n',
+      cells: [
+        { id: 'kana_na', h: 'な', k: 'ナ', r: 'na', tip: 'Hindi "ना" (short) = na.' },
+        { id: 'kana_ni', h: 'に', k: 'ニ', r: 'ni', tip: 'Hindi "नि" = ni.' },
+        { id: 'kana_nu', h: 'ぬ', k: 'ヌ', r: 'nu', tip: 'Hindi "नु" = nu.' },
+        { id: 'kana_ne', h: 'ね', k: 'ネ', r: 'ne', tip: 'Hindi "ने" = ne.' },
+        { id: 'kana_no', h: 'の', k: 'ノ', r: 'no', tip: 'Hindi "नो" = no.' }
+      ]
+    },
+    {
+      rowLabel: 'h',
+      cells: [
+        { id: 'kana_ha', h: 'は', k: 'ハ', r: 'ha', tip: 'Normal me "ha", par topic particle ke roop me "wa" padhte hain.' },
+        { id: 'kana_hi', h: 'ひ', k: 'ヒ', r: 'hi', tip: 'Hindi "हि" = hi.' },
+        { id: 'kana_fu', h: 'ふ', k: 'フ', r: 'fu', tip: 'Dono hothon ke beech se hawa nikaal kar halka "fu/hu" (daant nahi lagane).' },
+        { id: 'kana_he', h: 'へ', k: 'ヘ', r: 'he', tip: 'Normal me "he", par direction particle me "e" padhte hain.' },
+        { id: 'kana_ho', h: 'ほ', k: 'ホ', r: 'ho', tip: 'Hindi "हो" = ho.' }
+      ]
+    },
+    {
+      rowLabel: 'm',
+      cells: [
+        { id: 'kana_ma', h: 'ま', k: 'マ', r: 'ma', tip: 'Hindi "म" = ma.' },
+        { id: 'kana_mi', h: 'み', k: 'ミ', r: 'mi', tip: 'Hindi "मि" = mi.' },
+        { id: 'kana_mu', h: 'む', k: 'ム', r: 'mu', tip: 'Hindi "मु" = mu.' },
+        { id: 'kana_me', h: 'め', k: 'メ', r: 'me', tip: 'Hindi "मे" = me.' },
+        { id: 'kana_mo', h: 'も', k: 'モ', r: 'mo', tip: 'Hindi "मो" = mo.' }
+      ]
+    },
+    {
+      rowLabel: 'y',
+      cells: [
+        { id: 'kana_ya', h: 'や', k: 'ヤ', r: 'ya', tip: 'Hindi "य" = ya.' },
+        null,
+        { id: 'kana_yu', h: 'ゆ', k: 'ユ', r: 'yu', tip: 'Hindi "यु" = yu.' },
+        null,
+        { id: 'kana_yo', h: 'よ', k: 'ヨ', r: 'yo', tip: 'Hindi "यो" = yo.' }
+      ]
+    },
+    {
+      rowLabel: 'r',
+      cells: [
+        { id: 'kana_ra', h: 'ら', k: 'ラ', r: 'ra', tip: 'Jeebh ko upar halka tap karein — "R" aur "L" ke beech ka sound.' },
+        { id: 'kana_ri', h: 'り', k: 'リ', r: 'ri', tip: 'Soft tap "ri/li" sound.' },
+        { id: 'kana_ru', h: 'る', k: 'ル', r: 'ru', tip: 'Soft tap "ru/lu" sound.' },
+        { id: 'kana_re', h: 'れ', k: 'レ', r: 're', tip: 'Soft tap "re/le" sound.' },
+        { id: 'kana_ro', h: 'ろ', k: 'ロ', r: 'ro', tip: 'Soft tap "ro/lo" sound.' }
+      ]
+    },
+    {
+      rowLabel: 'w',
+      cells: [
+        { id: 'kana_wa', h: 'わ', k: 'ワ', r: 'wa', tip: 'Soft "वा" = wa.' },
+        null,
+        null,
+        null,
+        { id: 'kana_wo', h: 'を', k: 'ヲ', r: 'o (wo)', tip: 'Object particle ke roop me use hota hai, pronunciation "o" hoti hai.' }
+      ]
+    },
+    {
+      rowLabel: 'n',
+      cells: [
+        { id: 'kana_n', h: 'ん', k: 'ン', r: 'n', tip: 'Akelapan wala "n" (nasal n/m sound), ek poori beat leta hai.' },
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+};
+
+const GREETINGS = [
+  { id: 'greet_01', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'おはようございます', reading: 'おはようございます', romaji: 'Ohayō gozaimasu', english: 'Good morning (polite)', hinglish: 'Subah ki polite namaste (doston ko sirf "Ohayō").', exampleJp: '先生、おはようございます！', exampleEn: 'Good morning, teacher!' },
+  { id: 'greet_02', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'こんにちは', reading: 'こんにちは', romaji: 'Konnichiwa', english: 'Hello / Good afternoon', hinglish: 'Din ke samay "Hello / Namaste" (aakhiri は ko "wa" padhte hain).', exampleJp: '田中さん、こんにちは。', exampleEn: 'Hello, Tanaka-san.' },
+  { id: 'greet_03', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'こんばんは', reading: 'こんばんは', romaji: 'Konbanwa', english: 'Good evening', hinglish: 'Shaam ya raat ko milne par "Good evening".', exampleJp: 'こんばんは、お元気ですか。', exampleEn: 'Good evening, how are you?' },
+  { id: 'greet_04', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'おやすみなさい', reading: 'おやすみなさい', romaji: 'Oyasuminasai', english: 'Good night', hinglish: 'Sone se pehle "Good night" (casual me sirf "Oyasumi").', exampleJp: 'また明日。おやすみなさい。', exampleEn: 'See you tomorrow. Good night.' },
+  { id: 'greet_05', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ありがとうございます', reading: 'ありがとうございます', romaji: 'Arigatō gozaimasu', english: 'Thank you very much', hinglish: 'Polite "Bahut shukriya" (doston ko sirf "Arigatō").', exampleJp: 'いつもありがとうございます。', exampleEn: 'Thank you as always.' },
+  { id: 'greet_06', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'どういたしまして', reading: 'どういたしまして', romaji: 'Dō itashimashite', english: "You're welcome", hinglish: 'Koi baat nahi / Welcome (thank you ka polite jawab).', exampleJp: 'いいえ、どういたしまして。', exampleEn: 'No, you are welcome.' },
+  { id: 'greet_07', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'すみません', reading: 'すみません', romaji: 'Sumimasen', english: 'Excuse me / Sorry', hinglish: 'Japan ka sabse zaroori word — "Excuse me", "Sorry" aur halka "Thanks" teeno me chalta hai.', exampleJp: 'すみません、駅はどこですか。', exampleEn: 'Excuse me, where is the station?' },
+  { id: 'greet_08', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ごめんなさい', reading: 'ごめんなさい', romaji: 'Gomennasai', english: "I'm sorry", hinglish: 'Dil se maafi maangna (doston ya family me "Gomen ne").', exampleJp: '遅れてごめんなさい。', exampleEn: 'I am sorry for being late.' },
+  { id: 'greet_09', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'お願いします', reading: 'おねがいします', romaji: 'Onegaishimasu', english: 'Please (request)', hinglish: 'Kuch order karne ya request karne ke liye "Please".', exampleJp: '水を一つお願いします。', exampleEn: 'One water, please.' },
+  { id: 'greet_10', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'はじめまして', reading: 'はじめまして', romaji: 'Hajimemashite', english: 'Nice to meet you', hinglish: 'Pehli baar kisi se milne par sabse pehle yahi bolte hain.', exampleJp: 'はじめまして、どうぞよろしく。', exampleEn: 'Nice to meet you, pleased to meet you.' },
+  { id: 'greet_11', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'いただきます', reading: 'いただきます', romaji: 'Itadakimasu', english: 'Thank you for the meal (before eating)', hinglish: 'Khaana shuru karne se pehle haath jodkar bolte hain.', exampleJp: 'おいしそう！いただきます。', exampleEn: 'Looks delicious! Let us eat.' },
+  { id: 'greet_12', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ごちそうさまでした', reading: 'ごちそうさまでした', romaji: 'Gochisōsama deshita', english: 'Thank you for the meal (after eating)', hinglish: 'Khaana khatam karne ke baad shukriya bolne ke liye.', exampleJp: 'とてもおいしかったです。ごちそうさまでした。', exampleEn: 'It was very delicious. Thank you for the meal.' }
+];
+
+const VOCAB_CHAPTERS = [
+  { id: '01', title: 'People & Identity' },
+  { id: '02', title: 'Time & Days' },
+  { id: '03', title: 'Food & Drink' },
+  { id: '04', title: 'Places & Travel' },
+  { id: '05', title: 'Daily Verbs' },
+  { id: '06', title: 'Adjectives' }
+];
+
+const VOCAB_ITEMS = [
+  // Chapter 01 · People & Identity
+  { id: 'vocab_01_01', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '私', reading: 'わたし', romaji: 'watashi', english: 'I / Me', hinglish: 'Main (polite aur safe pronoun, har jagah chalta hai).', exampleJp: '私は学生です。', exampleEn: 'I am a student.' },
+  { id: 'vocab_01_02', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '先生', reading: 'せんせい', romaji: 'sensei', english: 'Teacher / Doctor', hinglish: 'Teacher, mentor ya doctor ke liye respect word.', exampleJp: '山田先生は優しいです。', exampleEn: 'Teacher Yamada is kind.' },
+  { id: 'vocab_01_03', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '学生', reading: 'がくせい', romaji: 'gakusei', english: 'Student', hinglish: 'Vidyarthi / College ya school student.', exampleJp: '私は大学の学生です。', exampleEn: 'I am a university student.' },
+  { id: 'vocab_01_04', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '友達', reading: 'ともだち', romaji: 'tomodachi', english: 'Friend', hinglish: 'Dost / Friend.', exampleJp: '日本の友達がいます。', exampleEn: 'I have a Japanese friend.' },
+  { id: 'vocab_01_05', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '家族', reading: 'かぞく', romaji: 'kazoku', english: 'Family', hinglish: 'Parivaar / Family.', exampleJp: '家族は四人です。', exampleEn: 'There are four people in my family.' },
+  { id: 'vocab_01_06', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '会社員', reading: 'かいしゃいん', romaji: 'kaishain', english: 'Company employee', hinglish: 'Office ya company me kaam karne wala employee.', exampleJp: '父は会社員です。', exampleEn: 'My father is a company employee.' },
+  { id: 'vocab_01_07', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '名前', reading: 'なまえ', romaji: 'namae', english: 'Name', hinglish: 'Naam (polite: "Onamae wa?" = Aapka naam kya hai?).', exampleJp: 'お名前は何ですか。', exampleEn: 'What is your name?' },
+  { id: 'vocab_01_08', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '日本人', reading: 'にほんじん', romaji: 'nihonjin', english: 'Japanese person', hinglish: 'Japani vyakti (Country + じん = nationality).', exampleJp: 'あの人は日本人です。', exampleEn: 'That person is Japanese.' },
+
+  // Chapter 02 · Time & Days
+  { id: 'vocab_02_01', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '今日', reading: 'きょう', romaji: 'kyō', english: 'Today', hinglish: 'Aaj.', exampleJp: '今日はいい天気ですね。', exampleEn: 'It is nice weather today.' },
+  { id: 'vocab_02_02', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '明日', reading: 'あした', romaji: 'ashita', english: 'Tomorrow', hinglish: 'Aane wala kal.', exampleJp: '明日テストがあります。', exampleEn: 'There is a test tomorrow.' },
+  { id: 'vocab_02_03', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '昨日', reading: 'きのう', romaji: 'kinō', english: 'Yesterday', hinglish: 'Beeta hua kal.', exampleJp: '昨日映画を見ました。', exampleEn: 'I watched a movie yesterday.' },
+  { id: 'vocab_02_04', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '毎日', reading: 'まいにち', romaji: 'mainichi', english: 'Every day', hinglish: 'Roz / Har din.', exampleJp: '毎日日本語を勉強します。', exampleEn: 'I study Japanese every day.' },
+  { id: 'vocab_02_05', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '今', reading: 'いま', romaji: 'ima', english: 'Now', hinglish: 'Abhi ("Ima nan-ji desu ka?" = Abhi kitne baje hain?).', exampleJp: '今、何時ですか。', exampleEn: 'What time is it now?' },
+  { id: 'vocab_02_06', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '朝', reading: 'あさ', romaji: 'asa', english: 'Morning', hinglish: 'Subah.', exampleJp: '朝六時に起きます。', exampleEn: 'I wake up at 6 AM.' },
+  { id: 'vocab_02_07', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '夜', reading: 'よる', romaji: 'yoru', english: 'Night', hinglish: 'Raat.', exampleJp: '夜十一時に寝ます。', exampleEn: 'I go to sleep at 11 PM.' },
+  { id: 'vocab_02_08', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '週末', reading: 'しゅうまつ', romaji: 'shūmatsu', english: 'Weekend', hinglish: 'Saturday-Sunday / Weekend.', exampleJp: '週末に買い物に行きます。', exampleEn: 'I will go shopping on the weekend.' },
+
+  // Chapter 03 · Food & Drink
+  { id: 'vocab_03_01', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '水', reading: 'みず', romaji: 'mizu', english: 'Water', hinglish: 'Thanda paani (garam paani ko "oyu" bolte hain).', exampleJp: '水をください。', exampleEn: 'Please give me water.' },
+  { id: 'vocab_03_02', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'お茶', reading: 'おちゃ', romaji: 'ocha', english: 'Tea (Green tea)', hinglish: 'Japanese chai / Green tea.', exampleJp: '温かいお茶を飲みます。', exampleEn: 'I drink hot tea.' },
+  { id: 'vocab_03_03', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'ご飯', reading: 'ごはん', romaji: 'gohan', english: 'Rice / Meal', hinglish: 'Paka hua chawal ya poora bhojan (meal).', exampleJp: '朝ご飯を食べましたか。', exampleEn: 'Did you eat breakfast?' },
+  { id: 'vocab_03_04', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '野菜', reading: 'やさい', romaji: 'yasai', english: 'Vegetables', hinglish: 'Sabziyan (vegetarian logon ke liye super useful word).', exampleJp: '野菜が好きです。', exampleEn: 'I like vegetables.' },
+  { id: 'vocab_03_05', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '果物', reading: 'くだもの', romaji: 'kudamono', english: 'Fruit', hinglish: 'Phal / Fruits.', exampleJp: '毎日果物を食べます。', exampleEn: 'I eat fruit every day.' },
+  { id: 'vocab_03_06', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '肉', reading: 'にく', romaji: 'niku', english: 'Meat', hinglish: 'Meat ("Niku o tabemasen" = Main meat nahi khaata).', exampleJp: '私は肉を食べません。', exampleEn: 'I do not eat meat.' },
+  { id: 'vocab_03_07', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '魚', reading: 'さかな', romaji: 'sakana', english: 'Fish', hinglish: 'Machhli / Fish.', exampleJp: '日本の魚はおいしいです。', exampleEn: 'Japanese fish is delicious.' },
+  { id: 'vocab_03_08', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'コーヒー', reading: 'こーひー', romaji: 'kōhī', english: 'Coffee', hinglish: 'Coffee (Katakana loanword — long vowel ka dhyan rakhein).', exampleJp: '毎朝コーヒーを飲みます。', exampleEn: 'I drink coffee every morning.' },
+
+  // Chapter 04 · Places & Travel
+  { id: 'vocab_04_01', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '駅', reading: 'えき', romaji: 'eki', english: 'Train station', hinglish: 'Railway / Metro station.', exampleJp: '駅まで歩いて十分です。', exampleEn: 'It is a 10-minute walk to the station.' },
+  { id: 'vocab_04_02', chapter: '04', theme: 'Places & T
