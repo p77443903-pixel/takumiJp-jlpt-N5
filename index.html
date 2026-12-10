@@ -1,0 +1,1208 @@
+*(Pro Tip: Isse pehle wale message me **"Complete Single-File Code: `index.html`"** wala box already 100% complete tha — aap wahan se seedha ek baar me Copy bhi kar sakte hain. Ya pichhle message ki aakhiri aadhi line `{ id: "vocab_06_05"...` hata kar neeche wala bacha hua part aakhir me jod dein:)*
+
+```html
+  { id: "vocab_06_05", chapter: "06", theme: "Adjectives", level: "Level 2", japanese: "忙しい", reading: "いそがしい", romaji: "isogashii", english: "Busy", hinglish: "Vyast / Bahut busy hona.", exampleJp: "今週はとても忙しいです。", exampleEn: "This week is very busy." },
+  { id: "vocab_06_06", chapter: "06", theme: "Adjectives", level: "Level 2", japanese: "静か", reading: "しずか", romaji: "shizuka", english: "Quiet / Peaceful", hinglish: "Shaant (na-adjective: 'shizuka na machi').", exampleJp: "図書館は静かです。", exampleEn: "The library is quiet." },
+  { id: "vocab_06_07", chapter: "06", theme: "Adjectives", level: "Level 2", japanese: "便利", reading: "べんり", romaji: "benri", english: "Convenient / Handy", hinglish: "Suvidhajanak / Convenient (na-adjective).", exampleJp: "日本の電車は便利です。", exampleEn: "Japanese trains are convenient." },
+  { id: "vocab_06_08", chapter: "06", theme: "Adjectives", level: "Level 2", japanese: "元気", reading: "げんき", romaji: "genki", english: "Healthy / Energetic", hinglish: "Fit aur energetic ('Ogenki desu ka?' = Aap kaise hain?).", exampleJp: "はい、元気です！", exampleEn: "Yes, I am doing great!" }
+];
+
+const SHADOWING_SCRIPTS = [
+  {
+    id: "intro", title: "Self-Introduction", jpTitle: "自己紹介", level: "Level 3 · Script 01",
+    situation: "Introducing yourself naturally in class, a meetup, or an interview in Japan.",
+    lines: [
+      { id: "shadow_intro_1", speaker: "You", japanese: "はじめまして。/ わたしは / アールヤンです。", reading: "はじめまして。 / わたしは / あーるやんです。", romaji: "Hajimemashite. / Watashi wa / Aaryan desu.", english: "Nice to meet you. I am Aaryan.", hinglish: "Namaste, pehli baar milkar khushi hui. Main Aaryan hoon." },
+      { id: "shadow_intro_2", speaker: "You", japanese: "インドの / デリーから / 来ました。", reading: "いんどの / でりーから / きました。", romaji: "Indo no / Derī kara / kimashita.", english: "I came from Delhi, India.", hinglish: "Main India ke Delhi se aaya hoon." },
+      { id: "shadow_intro_3", speaker: "You", japanese: "仕事は / エンジニアです。/ 今、日本語を / 勉強しています。", reading: "しごとは / えんじにあです。 / いま、にほんごを / べんきょうしています。", romaji: "Shigoto wa / enjinia desu. / Ima, nihongo o / benkyō shite imasu.", english: "I am an engineer. Right now, I am studying Japanese.", hinglish: "Mera kaam engineer ka hai. Abhi main Japanese seekh raha hoon." },
+      { id: "shadow_intro_4", speaker: "You", japanese: "日本の / 映画と / 料理が / 好きです。", reading: "にほんの / えいがと / りょうりが / すきです。", romaji: "Nihon no / eiga to / ryōri ga / suki desu.", english: "I like Japanese movies and food.", hinglish: "Mujhe Japanese movies aur khana pasand hai." },
+      { id: "shadow_intro_5", speaker: "You", japanese: "どうぞ / よろしく / お願いします。", reading: "どうぞ / よろしく / おねがいします。", romaji: "Dōzo / yoroshiku / onegaishimasu.", english: "Please treat me kindly!", hinglish: "Aapse milkar bahut accha laga, aage bhi saath banaye rakhiyega!" }
+    ]
+  },
+  {
+    id: "konbini", title: "Konbini Checkout", jpTitle: "コンビニのレジ", level: "Level 3 · Script 02",
+    situation: "Surviving rapid-fire questions at a 7-Eleven or FamilyMart counter.",
+    lines: [
+      { id: "shadow_konbini_1", speaker: "Staff", japanese: "いらっしゃいませ！/ お弁当は / 温めますか。", reading: "いらっしゃいませ！ / おべんとうは / あたためますか。", romaji: "Irasshaimase! / Obentō wa / atatamemasu ka?", english: "Welcome! Would you like your bento heated up?", hinglish: "Welcome! Kya aapka bento box garam kar doon?" },
+      { id: "shadow_konbini_2", speaker: "You", japanese: "はい、/ お願いします。", reading: "はい、 / おねがいします。", romaji: "Hai, / onegaishimasu.", english: "Yes, please.", hinglish: "Haan, please kar dijiye." },
+      { id: "shadow_konbini_3", speaker: "Staff", japanese: "レジ袋は / ご利用ですか。", reading: "れじぶくろは / ごりようですか。", romaji: "Rejibukuro wa / go-riyō desu ka?", english: "Do you need a plastic shopping bag?", hinglish: "Kya aapko shopping bag (thaili) chahiye?" },
+      { id: "shadow_konbini_4", speaker: "You", japanese: "いいえ、/ だいじょうぶです。/ スイカで / 払います。", reading: "いいえ、 / だいじょうぶです。 / すいかで / はらいます。", romaji: "Iie, / daijōbu desu. / Suika de / haraimasu.", english: "No, I'm fine. I'll pay with Suica.", hinglish: "Nahi, bina bag ke chalega. Main Suica card se pay karunga." },
+      { id: "shadow_konbini_5", speaker: "Staff", japanese: "六百五十円に / なります。/ ありがとうございました。", reading: "ろっぴゃくごじゅうえんに / なります。 / ありがとうございました。", romaji: "Roppyaku gojū-en ni / narimasu. / Arigatō gozaimashita.", english: "That comes to 650 yen. Thank you very much!", hinglish: "Total 650 yen hua. Bahut shukriya!" }
+    ]
+  },
+  {
+    id: "restaurant", title: "Restaurant Ordering", jpTitle: "レストランで注文", level: "Level 3 · Script 03",
+    situation: "Ordering food politely and confirming vegetarian preferences.",
+    lines: [
+      { id: "shadow_rest_1", speaker: "You", japanese: "すみません！/ メニューを / 見てもいいですか。", reading: "すみません！ / めにゅーを / みてもいいですか。", romaji: "Sumimasen! / Menyū o / mite mo ii desu ka?", english: "Excuse me! May I see the menu?", hinglish: "Excuse me! Kya main menu dekh sakta hoon?" },
+      { id: "shadow_rest_2", speaker: "You", japanese: "わたしは / 肉を / 食べません。/ 野菜カレーは / ありますか。", reading: "わたしは / にくを / たべません。 / やさいかれーは / ありますか。", romaji: "Watashi wa / niku o / tabemasen. / Yasai karē wa / arimasu ka?", english: "I don't eat meat. Do you have vegetable curry?", hinglish: "Main meat nahi khaata. Kya vegetable curry milegi?" },
+      { id: "shadow_rest_3", speaker: "Staff", japanese: "はい、/ 野菜カレーが / ありますよ。", reading: "はい、 / やさいかれーが / ありますよ。", romaji: "Hai, / yasai karē ga / arimasu yo.", english: "Yes, we have vegetable curry!", hinglish: "Ji haan, vegetable curry available hai!" },
+      { id: "shadow_rest_4", speaker: "You", japanese: "じゃあ、/ 野菜カレーと / 冷たいお茶を / 一つずつ / お願いします。", reading: "じゃあ、 / やさいかれーと / つめたいおちゃを / ひとつずつ / おねがいします。", romaji: "Jā, / yasai karē to / tsumetai ocha o / hitotsu zutsu / onegaishimasu.", english: "Then one vegetable curry and one cold tea, please.", hinglish: "Toh ek vegetable curry aur ek thandi chai dijiye please." },
+      { id: "shadow_rest_5", speaker: "You", japanese: "すみません、/ お会計を / お願いします。", reading: "すみません、 / おかいけいを / おねがいします。", romaji: "Sumimasen, / okaikei o / onegaishimasu.", english: "Excuse me, the bill please.", hinglish: "Excuse me, bill kar dijiye please." }
+    ]
+  },
+  {
+    id: "train", title: "Train Directions", jpTitle: "駅で道を聞く", level: "Level 3 · Script 04",
+    situation: "Asking station staff which platform and line to take.",
+    lines: [
+      { id: "shadow_train_1", speaker: "You", japanese: "すみません。/ 新宿へ / 行きたいんですが。", reading: "すみません。 / しんじゅくへ / いきたいんですが。", romaji: "Sumimasen. / Shinjuku e / ikitain desu ga.", english: "Excuse me. I want to go to Shinjuku...", hinglish: "Excuse me. Mujhe Shinjuku jaana hai..." },
+      { id: "shadow_train_2", speaker: "You", japanese: "どの電車に / 乗ればいいですか。", reading: "どのでんしゃに / のればいいですか。", romaji: "Dono densha ni / noreba ii desu ka?", english: "Which train should I take?", hinglish: "Mujhe kaun si train pakadni chahiye?" },
+      { id: "shadow_train_3", speaker: "Staff", japanese: "三番線の / 山手線に / 乗ってください。", reading: "さんばんせんの / やまのてせんに / のってください。", romaji: "San-bansen no / Yamanote-sen ni / notte kudasai.", english: "Please take the Yamanote Line on Platform 3.", hinglish: "Platform number 3 se Yamanote Line pakad lijiye." },
+      { id: "shadow_train_4", speaker: "You", japanese: "どのくらい / かかりますか。", reading: "どのくらい / かかりますか。", romaji: "Dono kurai / kakarimasu ka?", english: "About how long does it take?", hinglish: "Lagbhag kitna time lagega?" },
+      { id: "shadow_train_5", speaker: "Staff", japanese: "十五分くらいです。/ 乗り換えは / ありません。", reading: "じゅうごふんくらいです。 / のりかえは / ありません。", romaji: "Jūgo-fun kurai desu. / Norikae wa / arimasen.", english: "About 15 minutes. No transfers.", hinglish: "Karib 15 minute lagenge. Train change nahi karni padegi." }
+    ]
+  },
+  {
+    id: "weekend", title: "Weekend Plans", jpTitle: "週末の予定", level: "Level 3 · Script 05",
+    situation: "Chatting with a Japanese friend about Saturday plans.",
+    lines: [
+      { id: "shadow_wknd_1", speaker: "Friend", japanese: "今度の / 土曜日、/ 何か / 予定が / ありますか。", reading: "こんどの / どようび、 / なにか / よていが / ありますか。", romaji: "Kondo no / doyōbi, / nanika / yotei ga / arimasu ka?", english: "Do you have any plans this Saturday?", hinglish: "Is aane wale Saturday ko koi plan hai kya?" },
+      { id: "shadow_wknd_2", speaker: "You", japanese: "いいえ、/ 特に / ありませんよ。", reading: "いいえ、 / とくに / ありませんよ。", romaji: "Iie, / toku ni / arimasen yo.", english: "No, nothing in particular.", hinglish: "Nahi, kuch khaas plan nahi hai." },
+      { id: "shadow_wknd_3", speaker: "Friend", japanese: "じゃあ、/ 一緒に / 京都へ / 行きませんか。", reading: "じゃあ、 / いっしょに / きょうとへ / いきませんか。", romaji: "Jā, / issho ni / Kyōto e / ikimasen ka?", english: "Then, won't you go to Kyoto together?", hinglish: "Toh kya saath me Kyoto chalein?" },
+      { id: "shadow_wknd_4", speaker: "You", japanese: "いいですね！/ ぜひ / 行きましょう。", reading: "いいですね！ / ぜひ / いきましょう。", romaji: "Ii desu ne! / Zehi / ikimashō.", english: "Sounds great! Let's definitely go.", hinglish: "Bahut badhiya idea hai! Zaroor chalte hain." },
+      { id: "shadow_wknd_5", speaker: "You", japanese: "朝九時に / 駅で / 会いましょう。", reading: "あさくじに / えきで / あいましょう。", romaji: "Asa ku-ji ni / eki de / aimashō.", english: "Let's meet at the station at 9 AM.", hinglish: "Subah 9 baje station par milte hain." }
+    ]
+  },
+  {
+    id: "clinic", title: "Clinic Visit", jpTitle: "病院で", level: "Level 3 · Script 06",
+    situation: "Explaining simple symptoms to a doctor in Japan.",
+    lines: [
+      { id: "shadow_clinic_1", speaker: "Doctor", japanese: "今日は / どう / しましたか。", reading: "きょうは / どう / しましたか。", romaji: "Kyō wa / dō / shimashita ka?", english: "What seems to be the matter today?", hinglish: "Aaj kya takleef hai / kya hua?" },
+      { id: "shadow_clinic_2", speaker: "You", japanese: "昨日から / のどが / 痛くて、/ 少し / 熱があります。", reading: "きのうから / のどが / いたくて、 / すこし / ねつがあります。", romaji: "Kinō kara / nodo ga / itakute, / sukoshi / netsu ga arimasu.", english: "My throat has hurt since yesterday, and I have a slight fever.", hinglish: "Kal se gala dukh raha hai aur thoda bukhaar bhi hai." },
+      { id: "shadow_clinic_3", speaker: "Doctor", japanese: "わかりました。/ 風邪ですね。/ 薬を / 出しますよ。", reading: "わかりました。 / かぜですね。 / くすりを / だしますよ。", romaji: "Wakarimashita. / Kaze desu ne. / Kusuri o / dashimasu yo.", english: "I see. It's a cold. I will prescribe medicine.", hinglish: "Samajh gaya. Sardi-zukham (cold) hai. Main dawai likh deta hoon." },
+      { id: "shadow_clinic_4", speaker: "Doctor", japanese: "ご飯のあとで / 一日三回 / 飲んでください。", reading: "ごはんのあとで / いちにちさんかい / のんでください。", romaji: "Gohan no ato de / ichi-nichi san-kai / nonde kudasai.", english: "Please take it three times a day after meals.", hinglish: "Khaane ke baad din me teen baar le lijiyega." },
+      { id: "shadow_clinic_5", speaker: "You", japanese: "わかりました。/ ありがとう / ございました。", reading: "わかりました。 / ありがとう / ございました。", romaji: "Wakarimashita. / Arigatō / gozaimashita.", english: "Understood. Thank you very much.", hinglish: "Ji samajh gaya. Bahut shukriya doctor." }
+    ]
+  }
+];
+
+const ALL_ITEMS = [...GREETINGS, ...VOCAB_ITEMS];
+
+const AudioEngine = (() => {
+  const mp3Cache = new Map();
+  let activeEl = null;
+  let loopTimer = null;
+  let session = 0;
+  let cachedVoice = null;
+
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+    if (!ja.length) return cachedVoice;
+    const pref = ['Google 日本語', 'Nanami', 'Kyoko', 'O-Ren', 'Haruka'];
+    for (const p of pref) {
+      const f = ja.find(v => v.name.includes(p));
+      if (f) { cachedVoice = f; return f; }
+    }
+    cachedVoice = ja[0];
+    return cachedVoice;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+    pickVoice();
+  }
+
+  async function hasMp3(itemId) {
+    if (!itemId || location.protocol === 'file:') return false;
+    if (mp3Cache.has(itemId)) return mp3Cache.get(itemId);
+    try {
+      const res = await fetch(`./audio/${encodeURIComponent(itemId)}.mp3`, { method: 'HEAD' });
+      const ct = res.headers.get('content-type') || '';
+      const ok = res.ok && (ct.includes('audio') || ct.includes('mpeg') || ct.includes('octet-stream'));
+      mp3Cache.set(itemId, ok);
+      return ok;
+    } catch {
+      mp3Cache.set(itemId, false);
+      return false;
+    }
+  }
+
+  function stop() {
+    session += 1;
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+    if (activeEl) {
+      activeEl.pause();
+      activeEl.currentTime = 0;
+      activeEl.onended = null;
+      activeEl.onerror = null;
+      activeEl = null;
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function playOnce(itemId, text, rate, useMp3, mySession) {
+    return new Promise((resolve) => {
+      if (mySession !== session) return resolve('cancelled');
+      const speakTTS = () => {
+        if (mySession !== session) return resolve('cancelled');
+        if (!('speechSynthesis' in window)) return resolve('unsupported');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((text || '').replace(/\s*\/\s*/g, '、'));
+        u.lang = 'ja-JP';
+        u.rate = rate;
+        const v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = () => resolve('done');
+        u.onerror = () => resolve('error');
+        window.speechSynthesis.speak(u);
+      };
+
+      if (useMp3 && itemId) {
+        const audio = new Audio(`./audio/${encodeURIComponent(itemId)}.mp3`);
+        audio.playbackRate = rate;
+        activeEl = audio;
+        audio.onended = () => { if (activeEl === audio) activeEl = null; resolve('done'); };
+        audio.onerror = () => { mp3Cache.set(itemId, false); activeEl = null; speakTTS(); };
+        audio.play().catch(() => { activeEl = null; speakTTS(); });
+      } else {
+        speakTTS();
+      }
+    });
+  }
+
+  async function play({ itemId, text, rate = 1.0, loop = false, onStart, onEnd }) {
+    stop();
+    const mySession = session;
+    onStart && onStart();
+    const useMp3 = await hasMp3(itemId);
+    if (mySession !== session) return;
+
+    const cycle = async () => {
+      const status = await playOnce(itemId, text, rate, useMp3, mySession);
+      if (mySession !== session) return;
+      if (loop && status === 'done') {
+        loopTimer = setTimeout(() => { if (mySession === session) cycle(); }, 750);
+      } else {
+        onEnd && onEnd();
+      }
+    };
+    cycle();
+  }
+
+  async function playSequence({ lines, rate = 1.0, onLine, onComplete }) {
+    stop();
+    const mySession = session;
+    for (let i = 0; i < lines.length; i++) {
+      if (mySession !== session) return;
+      const line = lines[i];
+      onLine && onLine(line.id);
+      const useMp3 = await hasMp3(line.id);
+      if (mySession !== session) return;
+      await playOnce(line.id, line.reading || line.japanese, rate, useMp3, mySession);
+      if (mySession !== session) return;
+      await new Promise(r => { loopTimer = setTimeout(r, 650); });
+    }
+    if (mySession === session) onComplete && onComplete();
+  }
+
+  return { play, playSequence, stop };
+})();
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function loadJSON(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function checkDictationAnswer(input, item) {
+  const clean = s => (s || '').toLowerCase().trim().replace(/[。、！？!?.,\-'"’‘・（）()\s〜~]/g, '');
+  const collapse = s => s.replace(/ā|aa/g, 'a').replace(/ī|ii/g, 'i').replace(/ū|uu/g, 'u').replace(/ē|ei/g, 'e').replace(/ō|ou|oo/g, 'o');
+  const a = clean(input);
+  if (!a) return false;
+  return [item.japanese, item.reading, item.romaji].filter(Boolean).some(t => {
+    const b = clean(t);
+    return a === b || collapse(a) === collapse(b);
+  });
+}
+
+function parseURLParams() {
+  const p = new URLSearchParams(location.search);
+  const tab = (p.get('tab') || '').toLowerCase();
+  const chapter = p.get('chapter') || 'all';
+  const script = p.get('script') || '';
+  if (tab === 'greetings') return { tab: 'browse', category: 'greetings', chapter: 'all', script };
+  if (tab === 'vocab' || tab === 'vocabulary') return { tab: 'browse', category: 'vocab', chapter, script };
+  if (tab === 'kana' || tab === 'hiragana' || tab === 'katakana') {
+    return { tab: 'kana', category: 'all', chapter: 'all', script: tab === 'katakana' ? 'katakana' : (script || 'hiragana') };
+  }
+  if (tab === 'shadowing') return { tab: 'shadowing', category: 'all', chapter: 'all', script: script || 'intro' };
+  if (tab === 'dictation') return { tab: 'dictation', category: 'all', chapter: chapter !== 'all' ? chapter : 'greetings', script };
+  if (tab === 'quiz') return { tab: 'quiz', category: 'all', chapter, script };
+  if (chapter !== 'all') return { tab: 'browse', category: 'vocab', chapter, script };
+  return { tab: 'browse', category: 'all', chapter: 'all', script: '' };
+}
+
+const initRoute = parseURLParams();
+const savedPrefs = loadJSON('takumi_n5_prefs_v1', { showRomaji: true, showHinglish: true });
+
+const State = {
+  tab: initRoute.tab,
+  category: initRoute.category,
+  chapter: initRoute.chapter,
+  query: '',
+  onlyMastered: false,
+  showRomaji: savedPrefs.showRomaji,
+  showHinglish: savedPrefs.showHinglish,
+  mastered: new Set(loadJSON('takumi_n5_mastered_v1', [])),
+  itemRates: {},
+  itemLoops: {},
+  playingId: null,
+  kanaScript: initRoute.script === 'katakana' ? 'katakana' : 'hiragana',
+  kanaRate: 1.0,
+  kanaSelected: KANA_DATA.rows[0].cells[0],
+  shadowId: SHADOWING_SCRIPTS.some(s => s.id === initRoute.script) ? initRoute.script : SHADOWING_SCRIPTS[0].id,
+  shadowRate: 1.0,
+  shadowFullPlaying: false,
+  shadowActiveLine: null,
+  shadowLoopLine: null,
+  shadowActiveChunk: null,
+  dictPool: initRoute.tab === 'dictation' ? initRoute.chapter : 'greetings',
+  dictQueue: [],
+  dictIndex: 0,
+  dictHint: true,
+  dictMobileTab: 'handwrite',
+  dictRate: 1.0,
+  dictLoop: false,
+  dictRevealed: false,
+  dictTypeResult: null,
+  dictStats: { gotIt: 0, retry: 0 },
+  quizPool: initRoute.tab === 'quiz' ? initRoute.chapter : 'all',
+  quizRate: 1.0,
+  quizQ: null,
+  quizPicked: null,
+  quizStats: { answered: 0, correct: 0, streak: 0, best: Number(localStorage.getItem('takumi_n5_best_v1') || 0) }
+};
+
+function syncURL() {
+  if (location.protocol === 'file:') return;
+  try {
+    const url = new URL(location.href);
+    url.searchParams.delete('tab');
+    url.searchParams.delete('chapter');
+    url.searchParams.delete('script');
+    if (State.tab === 'browse') {
+      if (State.category === 'greetings') url.searchParams.set('tab', 'greetings');
+      else if (State.category === 'vocab') {
+        url.searchParams.set('tab', 'vocab');
+        if (State.chapter !== 'all') url.searchParams.set('chapter', State.chapter);
+      }
+    } else if (State.tab === 'kana') {
+      url.searchParams.set('tab', 'kana');
+      url.searchParams.set('script', State.kanaScript);
+    } else if (State.tab === 'shadowing') {
+      url.searchParams.set('tab', 'shadowing');
+      url.searchParams.set('script', State.shadowId);
+    } else {
+      url.searchParams.set('tab', State.tab);
+    }
+    history.replaceState({}, '', url.toString());
+  } catch {}
+}
+
+function saveMastered() {
+  saveJSON('takumi_n5_mastered_v1', Array.from(State.mastered));
+  updateHeaderProgress();
+}
+
+function savePrefs() {
+  saveJSON('takumi_n5_prefs_v1', { showRomaji: State.showRomaji, showHinglish: State.showHinglish });
+}
+
+function updateHeaderProgress() {
+  const el = document.getElementById('header-progress-pill');
+  const count = State.mastered.size;
+  const total = ALL_ITEMS.length;
+  const pct = Math.round((count / total) * 100);
+  el.innerHTML = `<span class="text-goldJp">★</span><span>${count}/${total} (${pct}%)</span>`;
+}
+
+const TABS = [
+  { id: 'browse', label: 'Listen & Browse', short: 'Browse', icon: '📖' },
+  { id: 'kana', label: 'Kana Chart', short: 'Kana', icon: 'あ' },
+  { id: 'shadowing', label: 'Shadowing', short: 'Shadow', icon: '🎙️' },
+  { id: 'dictation', label: 'Listen & Write', short: 'Write', icon: '✍️' },
+  { id: 'quiz', label: 'Listening Quiz', short: 'Quiz', icon: '🎯' }
+];
+
+function renderNav() {
+  const top = document.getElementById('top-nav');
+  const bottom = document.getElementById('bottom-nav');
+
+  top.innerHTML = TABS.map(t => {
+    const active = State.tab === t.id;
+    return `<button onclick="switchTab('${t.id}')" class="inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${active ? 'bg-indigoJp text-white shadow-sm' : 'text-indigoJp/80 hover:bg-washi hover:text-indigoJp'}">
+      <span>${t.icon}</span><span>${t.label}</span>
+    </button>`;
+  }).join('');
+
+  bottom.innerHTML = TABS.map(t => {
+    const active = State.tab === t.id;
+    return `<button onclick="switchTab('${t.id}')" class="flex flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-[10px] font-semibold transition ${active ? 'bg-indigoJp/10 text-indigoJp' : 'text-muted'}">
+      <span class="text-sm leading-none">${t.icon}</span><span>${t.short}</span>
+    </button>`;
+  }).join('');
+}
+
+window.switchTab = function(nextTab) {
+  AudioEngine.stop();
+  State.playingId = null;
+  State.shadowFullPlaying = false;
+  State.shadowActiveLine = null;
+  State.shadowLoopLine = null;
+  State.tab = nextTab;
+  syncURL();
+  renderNav();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function renderBrowseShell() {
+  const main = document.getElementById('app-main');
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative flex-1">
+            <input id="browse-search" type="text" value="${esc(State.query)}" placeholder="Search Japanese, Romaji, English, or Hinglish..."
+              class="w-full rounded-xl border border-borderSubtle bg-washi py-2.5 pl-4 pr-3 text-sm text-ink placeholder:text-muted focus:border-indigoJp focus:bg-white focus:outline-none" />
+          </div>
+          <div id="browse-toggles" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+        <div id="browse-filters" class="mt-4 space-y-3"></div>
+        <div id="browse-progress" class="mt-4 border-t border-borderSubtle/70 pt-3"></div>
+      </div>
+      <div id="browse-cards" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+    </section>
+  `;
+
+  document.getElementById('browse-search').addEventListener('input', (e) => {
+    State.query = e.target.value;
+    updateBrowseList();
+  });
+
+  updateBrowseControlsAndList();
+}
+
+function updateBrowseControlsAndList() {
+  const toggles = document.getElementById('browse-toggles');
+  if (!toggles) return;
+
+  toggles.innerHTML = `
+    <button onclick="togglePref('showRomaji')" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.showRomaji ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-washi text-muted'}">
+      ${State.showRomaji ? '👁 Romaji' : '🙈 Romaji'}
+    </button>
+    <button onclick="togglePref('showHinglish')" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.showHinglish ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}">
+      ${State.showHinglish ? '👁 Hinglish' : '🙈 Hinglish'}
+    </button>
+    <button onclick="toggleOnlyMastered()" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.onlyMastered ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-muted'}">
+      ★ Mastered
+    </button>
+  `;
+
+  const filters = document.getElementById('browse-filters');
+  const catBtns = [
+    { id: 'all', label: `All (${ALL_ITEMS.length})` },
+    { id: 'greetings', label: `Level 0 · Greetings (${GREETINGS.length})` },
+    { id: 'vocab', label: `Levels 1–2 · Vocab (${VOCAB_ITEMS.length})` }
+  ].map(c => `<button onclick="setBrowseCategory('${c.id}')" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${State.category === c.id ? 'bg-indigoJp text-white shadow-sm' : 'border border-borderSubtle bg-washi text-indigoJp hover:border-indigoJp/40'}">${c.label}</button>`).join('');
+
+  let chRow = '';
+  if (State.category === 'vocab') {
+    const chBtns = [{ id: 'all', label: 'All Chapters' }, ...VOCAB_CHAPTERS.map(c => ({ id: c.id, label: `Ch ${c.id}: ${c.title}` }))].map(ch =>
+      `<button onclick="setBrowseChapter('${ch.id}')" class="shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition ${State.chapter === ch.id ? 'border-sakura bg-sakura text-white' : 'border-borderSubtle bg-washi text-muted hover:text-indigoJp'}">${ch.label}</button>`
+    ).join('');
+    chRow = `<div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">${chBtns}</div>`;
+  }
+
+  filters.innerHTML = `<div class="flex flex-wrap gap-2">${catBtns}</div>${chRow}`;
+  updateBrowseList();
+}
+
+function updateBrowseList() {
+  const q = State.query.trim().toLowerCase();
+  const list = ALL_ITEMS.filter(item => {
+    if (State.category === 'greetings' && item.chapter !== '00') return false;
+    if (State.category === 'vocab' && item.chapter === '00') return false;
+    if (State.category === 'vocab' && State.chapter !== 'all' && item.chapter !== State.chapter) return false;
+    if (State.onlyMastered && !State.mastered.has(item.id)) return false;
+    if (!q) return true;
+    return [item.japanese, item.reading, item.romaji, item.english, item.hinglish, item.theme].some(f => (f || '').toLowerCase().includes(q));
+  });
+
+  const masteredCount = list.filter(i => State.mastered.has(i.id)).length;
+  const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+  document.getElementById('browse-progress').innerHTML = `
+    <div class="mb-1.5 flex items-center justify-between text-xs">
+      <span class="font-medium text-indigoJp">Section Mastery Progress</span>
+      <span class="font-semibold text-goldJp">${masteredCount} / ${list.length} mastered (${pct}%)</span>
+    </div>
+    <div class="h-2 w-full overflow-hidden rounded-full bg-washi ring-1 ring-inset ring-borderSubtle">
+      <div class="h-full rounded-full bg-gradient-to-r from-indigoJp via-sakura to-goldJp transition-all duration-300" style="width:${pct}%"></div>
+    </div>
+  `;
+
+  const cards = document.getElementById('browse-cards');
+  if (!list.length) {
+    cards.innerHTML = `<div class="col-span-full rounded-2xl border border-borderSubtle bg-white p-10 text-center text-sm text-muted">No matching phrases found. Try clearing your search or Mastered filter.</div>`;
+    return;
+  }
+
+  cards.innerHTML = list.map(item => {
+    const isM = State.mastered.has(item.id);
+    const isPlaying = State.playingId === item.id;
+    const rate = State.itemRates[item.id] || 1.0;
+    const loop = !!State.itemLoops[item.id];
+    const hasKanji = item.japanese !== item.reading;
+
+    return `
+      <article class="flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-editorial transition hover:shadow-editorialHover sm:p-5 ${isM ? 'border-goldJp/50 bg-goldSoft/20' : 'border-borderSubtle'}">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-md bg-washi px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigoJp ring-1 ring-borderSubtle">${esc(item.level)}</span>
+              <span class="rounded-md bg-sakuraSoft px-2 py-0.5 text-[10px] font-semibold text-sakura">${esc(item.theme)}</span>
+            </div>
+            <button onclick="toggleMasteredItem('${item.id}')" class="rounded-lg px-2 py-1 text-base leading-none transition ${isM ? 'bg-goldSoft text-goldJp' : 'text-muted hover:bg-washi hover:text-goldJp'}" title="Bookmark / Mastered">
+              ${isM ? '★' : '☆'}
+            </button>
+          </div>
+          <div class="mt-3">
+            ${hasKanji ? `<p class="font-jp text-xs font-medium text-sakura">${esc(item.reading)}</p>` : ''}
+            <h3 class="font-jp text-2xl font-bold tracking-tight text-indigoJp">${esc(item.japanese)}</h3>
+            ${State.showRomaji ? `<p class="mt-0.5 text-sm font-medium text-muted">${esc(item.romaji)}</p>` : ''}
+          </div>
+          <div class="mt-3 space-y-2 border-t border-borderSubtle/60 pt-3">
+            <p class="text-sm font-semibold text-ink">${esc(item.english)}</p>
+            ${State.showHinglish ? `<p class="rounded-xl bg-washi px-3 py-2 text-xs leading-relaxed text-indigoJp/90 ring-1 ring-borderSubtle/70"><span class="font-semibold text-goldJp">✦</span> ${esc(item.hinglish)}</p>` : ''}
+            ${item.exampleJp ? `<div class="pt-1 text-xs text-muted"><p class="font-jp font-medium text-indigoJp">${esc(item.exampleJp)}</p><p>${esc(item.exampleEn)}</p></div>` : ''}
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-borderSubtle/60 pt-3">
+          <span class="font-mono text-[10px] text-muted">${esc(item.id)}</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="playItem('${item.id}')" class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition ${isPlaying ? 'bg-sakura' : 'bg-indigoJp hover:bg-indigoJpDark'}">
+              ${isPlaying ? '■ Stop' : '▶ Play'}
+            </button>
+            <button onclick="toggleItemRate('${item.id}')" class="rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${rate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${rate === 0.7 ? '0.7x' : '1.0x'}
+            </button>
+            <button onclick="toggleItemLoop('${item.id}')" class="rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${loop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}" title="Repeat / Loop">
+              🔁
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+window.togglePref = (key) => { State[key] = !State[key]; savePrefs(); updateBrowseControlsAndList(); };
+window.toggleOnlyMastered = () => { State.onlyMastered = !State.onlyMastered; updateBrowseControlsAndList(); };
+window.setBrowseCategory = (cat) => { State.category = cat; if (cat !== 'vocab') State.chapter = 'all'; syncURL(); updateBrowseControlsAndList(); };
+window.setBrowseChapter = (ch) => { State.chapter = ch; syncURL(); updateBrowseControlsAndList(); };
+window.toggleMasteredItem = (id) => {
+  if (State.mastered.has(id)) State.mastered.delete(id); else State.mastered.add(id);
+  saveMastered();
+  updateBrowseList();
+};
+window.playItem = (id) => {
+  if (State.playingId === id) { AudioEngine.stop(); State.playingId = null; updateBrowseList(); return; }
+  const item = ALL_ITEMS.find(x => x.id === id);
+  if (!item) return;
+  AudioEngine.play({
+    itemId: item.id,
+    text: item.reading || item.japanese,
+    rate: State.itemRates[id] || 1.0,
+    loop: !!State.itemLoops[id],
+    onStart: () => { State.playingId = id; updateBrowseList(); },
+    onEnd: () => { if (State.playingId === id) { State.playingId = null; updateBrowseList(); } }
+  });
+};
+window.toggleItemRate = (id) => {
+  State.itemRates[id] = (State.itemRates[id] || 1.0) === 1.0 ? 0.7 : 1.0;
+  if (State.playingId === id) { State.playingId = null; window.playItem(id); } else updateBrowseList();
+};
+window.toggleItemLoop = (id) => {
+  State.itemLoops[id] = !State.itemLoops[id];
+  if (State.playingId === id) { State.playingId = null; window.playItem(id); } else updateBrowseList();
+};
+
+function renderKana() {
+  const main = document.getElementById('app-main');
+  const isH = State.kanaScript === 'hiragana';
+  const sel = State.kanaSelected;
+
+  const gridRows = KANA_DATA.rows.map(row => {
+    const cellsHtml = row.cells.map(c => {
+      if (!c) return `<div class="h-16 rounded-xl border border-dashed border-borderSubtle/50 bg-washi/40 sm:h-20"></div>`;
+      const isPlaying = State.playingId === c.id;
+      const isSel = sel && sel.id === c.id;
+      const prim = isH ? c.h : c.k;
+      const sec = isH ? c.k : c.h;
+      return `
+        <button onclick="tapKana('${c.id}')" class="relative flex h-16 flex-col items-center justify-center rounded-xl border transition active:scale-95 sm:h-20 ${isPlaying ? 'border-sakura bg-sakura text-white shadow-md' : isSel ? 'border-indigoJp bg-indigoJp/5 text-indigoJp ring-1 ring-indigoJp/30' : 'border-borderSubtle bg-washi/60 text-indigoJp hover:border-indigoJp/50 hover:bg-white'}">
+          <span class="absolute right-1.5 top-1 font-jp text-[10px] ${isPlaying ? 'text-white/80' : 'text-muted/70'}">${sec}</span>
+          <span class="font-jp text-2xl font-bold leading-none sm:text-3xl">${prim}</span>
+          <span class="mt-1 text-[11px] font-semibold ${isPlaying ? 'text-white' : 'text-muted'}">${c.r}</span>
+        </button>
+      `;
+    }).join('');
+    return `<div class="grid grid-cols-6 items-center gap-1.5 sm:gap-2"><div class="text-center text-xs font-bold text-muted">${row.rowLabel}</div>${cellsHtml}</div>`;
+  }).join('');
+
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Level 0 · Interactive Sound Chart</span>
+            <h2 class="text-lg font-bold text-indigoJp">${isH ? '46 Hiragana (ひらがな)' : '46 Katakana (カタカナ)'}</h2>
+            <p class="text-xs text-muted">Tap any tile for instant native Japanese audio + Hinglish pronunciation guide.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-borderSubtle bg-washi p-1">
+              <button onclick="setKanaScript('hiragana')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${isH ? 'bg-indigoJp text-white' : 'text-indigoJp'}">Hiragana あ</button>
+              <button onclick="setKanaScript('katakana')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${!isH ? 'bg-indigoJp text-white' : 'text-indigoJp'}">Katakana ア</button>
+            </div>
+            <button onclick="toggleKanaRate()" class="rounded-xl border px-3 py-2 text-xs font-semibold ${State.kanaRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${State.kanaRate === 0.7 ? '🐢 Slow 0.7x' : '⚡ Normal 1.0x'}
+            </button>
+          </div>
+        </div>
+        ${sel ? `
+        <div class="mt-4 flex flex-col gap-3 rounded-xl border border-indigoJp/15 bg-washi p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3.5">
+            <button onclick="tapKana('${sel.id}')" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-indigoJp font-jp text-3xl font-bold text-white shadow-sm hover:bg-sakura">${isH ? sel.h : sel.k}</button>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold text-indigoJp">${esc(sel.r)}</span>
+                <span class="rounded bg-white px-2 py-0.5 font-jp text-xs text-muted ring-1 ring-borderSubtle">${sel.h} / ${sel.k}</span>
+              </div>
+              <p class="mt-1 text-xs text-ink"><span class="font-bold text-goldJp">✦</span> ${esc(sel.tip)}</p>
+            </div>
+          </div>
+          <button onclick="tapKana('${sel.id}')" class="shrink-0 rounded-lg bg-sakura px-3.5 py-2 text-xs font-semibold text-white">🔊 Listen Again</button>
+        </div>` : ''}
+      </div>
+      <div class="rounded-2xl border border-borderSubtle bg-white p-3 shadow-editorial sm:p-5">
+        <div class="mb-2 grid grid-cols-6 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-muted sm:gap-2">
+          <div>Row</div>
+          ${KANA_DATA.vowels.map(v => `<div class="text-sakura">-${v}</div>`).join('')}
+        </div>
+        <div class="space-y-1.5 sm:space-y-2">${gridRows}</div>
+      </div>
+    </section>
+  `;
+}
+
+window.setKanaScript = (s) => { State.kanaScript = s; syncURL(); renderKana(); };
+window.toggleKanaRate = () => { State.kanaRate = State.kanaRate === 1.0 ? 0.7 : 1.0; renderKana(); };
+window.tapKana = (id) => {
+  let found = null;
+  for (const r of KANA_DATA.rows) { for (const c of r.cells) { if (c && c.id === id) found = c; } }
+  if (!found) return;
+  State.kanaSelected = found;
+  AudioEngine.play({
+    itemId: `${found.id}_${State.kanaScript === 'hiragana' ? 'h' : 'k'}`,
+    text: found.h,
+    rate: State.kanaRate,
+    onStart: () => { State.playingId = id; renderKana(); },
+    onEnd: () => { if (State.playingId === id) { State.playingId = null; renderKana(); } }
+  });
+};
+
+function renderShadowing() {
+  const main = document.getElementById('app-main');
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId) || SHADOWING_SCRIPTS[0];
+
+  const pills = SHADOWING_SCRIPTS.map((s, idx) => `
+    <button onclick="selectShadow('${s.id}')" class="shrink-0 rounded-xl border px-3.5 py-2 text-left transition ${s.id === script.id ? 'border-indigoJp bg-indigoJp text-white shadow-sm' : 'border-borderSubtle bg-white text-indigoJp'}">
+      <div class="text-[10px] font-semibold uppercase opacity-80">Script 0${idx + 1}</div>
+      <div class="text-xs font-bold">${esc(s.title)}</div>
+    </button>
+  `).join('');
+
+  const linesHtml = script.lines.map((line, i) => {
+    const jpC = line.japanese.split('/').map(s => s.trim());
+    const rmC = (line.romaji || '').split('/').map(s => s.trim());
+    const isActive = State.shadowActiveLine === line.id;
+    const isLoop = State.shadowLoopLine === line.id;
+
+    const chunksHtml = jpC.map((chunk, ci) => {
+      const cKey = `${line.id}_${ci}`;
+      const activeC = State.shadowActiveChunk === cKey;
+      return `
+        <button onclick="playShadowChunk('${line.id}', ${ci})" class="rounded-lg border px-2.5 py-1.5 text-left transition active:scale-95 ${activeC ? 'border-sakura bg-sakura text-white' : 'border-borderSubtle bg-washi/80 text-indigoJp hover:border-indigoJp hover:bg-white'}">
+          <span class="block font-jp text-base font-bold sm:text-lg">${esc(chunk)}</span>
+          ${State.showRomaji && rmC[ci] ? `<span class="block text-[11px] font-medium ${activeC ? 'text-white/90' : 'text-muted'}">${esc(rmC[ci])}</span>` : ''}
+        </button>
+        ${ci < jpC.length - 1 ? `<span class="mx-1 font-mono text-sm font-bold text-sakura/60">/</span>` : ''}
+      `;
+    }).join('');
+
+    return `
+      <div class="rounded-2xl border bg-white p-4 shadow-editorial transition sm:p-5 ${isActive ? 'border-sakura ring-2 ring-sakura/20' : 'border-borderSubtle'}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigoJp text-[11px] font-bold text-white">${i + 1}</span>
+            <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold ${line.speaker === 'You' ? 'bg-goldSoft text-goldJp' : 'bg-washi text-indigoJp ring-1 ring-borderSubtle'}">${esc(line.speaker)}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="playShadowLine('${line.id}', false)" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white ${isActive && !isLoop && !State.shadowFullPlaying ? 'bg-sakura' : 'bg-indigoJp'}">🔊 Line</button>
+            <button onclick="playShadowLine('${line.id}', true)" class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${isLoop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-indigoJp'}">🔁 ${isLoop ? 'Looping' : 'Repeat'}</button>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-y-2">${chunksHtml}</div>
+        <div class="mt-3 space-y-1 border-t border-borderSubtle/60 pt-3">
+          <p class="text-sm font-medium text-ink">${esc(line.english)}</p>
+          ${State.showHinglish ? `<p class="text-xs text-muted"><span class="font-bold text-goldJp">✦</span> ${esc(line.hinglish)}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">${pills}</div>
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">${esc(script.level)}</span>
+            <h2 class="text-xl font-bold text-indigoJp">${esc(script.title)} <span class="font-jp text-base font-medium text-muted">· ${esc(script.jpTitle)}</span></h2>
+            <p class="mt-1 text-xs text-muted">${esc(script.situation)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleFullShadow()" class="rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm sm:text-sm ${State.shadowFullPlaying ? 'bg-sakura' : 'bg-indigoJp hover:bg-indigoJpDark'}">
+              ${State.shadowFullPlaying ? '■ Stop Full Script' : '▶ Play Full Script'}
+            </button>
+            <button onclick="toggleShadowRate()" class="rounded-xl border px-3 py-2.5 text-xs font-semibold ${State.shadowRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${State.shadowRate === 0.7 ? '🐢 0.7x Slow' : '⚡ 1.0x Normal'}
+            </button>
+          </div>
+        </div>
+        <p class="mt-3 rounded-lg bg-washi px-3 py-2 text-[11px] text-muted ring-1 ring-borderSubtle/70">
+          <strong class="text-indigoJp">Shadowing Tip:</strong> Tap any individual <strong class="text-sakura">breath-chunk</strong> between <code class="font-mono font-bold">/</code> to master pronunciation, or tap <strong>Repeat</strong> on a line to shadow out loud.
+        </p>
+      </div>
+      <div class="space-y-3">${linesHtml}</div>
+    </section>
+  `;
+}
+
+window.selectShadow = (id) => {
+  AudioEngine.stop();
+  State.shadowId = id;
+  State.shadowFullPlaying = false;
+  State.shadowActiveLine = null;
+  State.shadowLoopLine = null;
+  State.shadowActiveChunk = null;
+  syncURL();
+  renderShadowing();
+};
+window.toggleShadowRate = () => { State.shadowRate = State.shadowRate === 1.0 ? 0.7 : 1.0; renderShadowing(); };
+window.toggleFullShadow = () => {
+  if (State.shadowFullPlaying) {
+    AudioEngine.stop();
+    State.shadowFullPlaying = false;
+    State.shadowActiveLine = null;
+    renderShadowing();
+    return;
+  }
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId) || SHADOWING_SCRIPTS[0];
+  State.shadowFullPlaying = true;
+  State.shadowLoopLine = null;
+  State.shadowActiveChunk = null;
+  renderShadowing();
+  AudioEngine.playSequence({
+    lines: script.lines,
+    rate: State.shadowRate,
+    onLine: (lineId) => { State.shadowActiveLine = lineId; renderShadowing(); },
+    onComplete: () => { State.shadowFullPlaying = false; State.shadowActiveLine = null; renderShadowing(); }
+  });
+};
+window.playShadowLine = (lineId, loop) => {
+  if (State.shadowActiveLine === lineId && State.shadowLoopLine === (loop ? lineId : null) && !State.shadowFullPlaying) {
+    AudioEngine.stop();
+    State.shadowActiveLine = null;
+    State.shadowLoopLine = null;
+    renderShadowing();
+    return;
+  }
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId);
+  const line = script.lines.find(l => l.id === lineId);
+  State.shadowFullPlaying = false;
+  State.shadowActiveChunk = null;
+  State.shadowLoopLine = loop ? lineId : null;
+  AudioEngine.play({
+    itemId: line.id,
+    text: line.reading || line.japanese,
+    rate: State.shadowRate,
+    loop,
+    onStart: () => { State.shadowActiveLine = lineId; renderShadowing(); },
+    onEnd: () => { State.shadowActiveLine = null; State.shadowLoopLine = null; renderShadowing(); }
+  });
+};
+window.playShadowChunk = (lineId, chunkIdx) => {
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId);
+  const line = script.lines.find(l => l.id === lineId);
+  const rdC = (line.reading || line.japanese).split('/').map(s => s.trim());
+  const cKey = `${lineId}_${chunkIdx}`;
+  State.shadowFullPlaying = false;
+  State.shadowLoopLine = null;
+  AudioEngine.play({
+    itemId: `${line.id}_chunk_${chunkIdx + 1}`,
+    text: rdC[chunkIdx] || '',
+    rate: State.shadowRate,
+    onStart: () => { State.shadowActiveLine = lineId; State.shadowActiveChunk = cKey; renderShadowing(); },
+    onEnd: () => { State.shadowActiveChunk = null; State.shadowActiveLine = null; renderShadowing(); }
+  });
+};
+
+let padStrokes = [];
+let padActiveStroke = null;
+let padDrawing = false;
+let padPenWidth = 4;
+
+function initDictationQueue(poolKey) {
+  State.dictPool = poolKey;
+  let items = GREETINGS;
+  if (poolKey === 'all') items = ALL_ITEMS;
+  else if (poolKey !== 'greetings') items = VOCAB_ITEMS.filter(v => v.chapter === poolKey);
+  State.dictQueue = [...items].sort(() => Math.random() - 0.5);
+  State.dictIndex = 0;
+  State.dictRevealed = false;
+  State.dictTypeResult = null;
+  padStrokes = [];
+}
+
+function renderDictation() {
+  if (!State.dictQueue.length) initDictationQueue(State.dictPool);
+  const item = State.dictQueue[State.dictIndex];
+  const main = document.getElementById('app-main');
+  const isPlaying = State.playingId === item.id;
+
+  const poolOpts = [
+    `<option value="greetings" ${State.dictPool === 'greetings' ? 'selected' : ''}>Level 0 · Greetings (${GREETINGS.length})</option>`,
+    ...VOCAB_CHAPTERS.map(c => `<option value="${c.id}" ${State.dictPool === c.id ? 'selected' : ''}>Ch ${c.id} · ${c.title}</option>`),
+    `<option value="all" ${State.dictPool === 'all' ? 'selected' : ''}>All Book Audio (${ALL_ITEMS.length})</option>`
+  ].join('');
+
+  main.innerHTML = `
+    <section class="space-y-4">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Primary Practice · Listen &amp; Write Dictation</span>
+            <h2 class="text-lg font-bold text-indigoJp">Audio Dictation Studio</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="dict-pool-select" class="rounded-xl border border-borderSubtle bg-washi px-3 py-2 text-xs font-semibold text-indigoJp">${poolOpts}</select>
+            <span class="rounded-xl bg-washi px-3 py-2 text-xs font-semibold text-indigoJp ring-1 ring-borderSubtle">Card ${State.dictIndex + 1} / ${State.dictQueue.length}</span>
+          </div>
+        </div>
+        <div class="mt-4 rounded-2xl border border-indigoJp/15 bg-gradient-to-br from-washi to-white p-4">
+          <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="rounded-full bg-indigoJp px-2.5 py-0.5 text-[11px] font-semibold text-white">🔊 Japanese Hidden</span>
+                <button onclick="toggleDictHint()" class="text-xs font-semibold text-muted hover:text-indigoJp">${State.dictHint ? 'Hide Hint' : 'Show Hint'}</button>
+              </div>
+              ${State.dictHint ? `
+                <p class="pt-1 text-base font-bold text-indigoJp">${esc(item.english)}</p>
+                <p class="text-xs text-muted"><span class="font-bold text-goldJp">✦</span> ${esc(item.hinglish)}</p>
+              ` : `<p class="pt-1 text-sm italic text-muted">Pure listening mode — press Play and write what you hear!</p>`}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="playDictAudio()" class="rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm ${isPlaying ? 'bg-sakura' : 'bg-indigoJp'}">${isPlaying ? '■ Stop' : '▶ Play Audio'}</button>
+              <button onclick="toggleDictRate()" class="rounded-xl border px-2.5 py-2.5 text-xs font-semibold ${State.dictRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">${State.dictRate === 0.7 ? '0.7x' : '1.0x'}</button>
+              <button onclick="toggleDictLoop()" class="rounded-xl border px-2.5 py-2.5 text-xs font-semibold ${State.dictLoop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}">🔁</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 lg:hidden">
+        <button onclick="setDictMobileTab('handwrite')" class="rounded-xl border py-2.5 text-xs font-bold ${State.dictMobileTab === 'handwrite' ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-white text-indigoJp'}">✍️ Handwriting Pad</button>
+        <button onclick="setDictMobileTab('type')" class="rounded-xl border py-2.5 text-xs font-bold ${State.dictMobileTab === 'type' ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-white text-indigoJp'}">⌨️ Type Answer</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5 ${State.dictMobileTab === 'type' ? 'block' : 'hidden lg:block'}">
+          <h3 class="mb-1 text-sm font-bold text-indigoJp">Option A · Type Answer</h3>
+          <p class="mb-3 text-xs text-muted">Accepts <strong>Hiragana</strong>, <strong>Kanji</strong>, or <strong>Romaji</strong> (e.g. <code class="font-mono text-indigoJp">arigatou</code>).</p>
+          <form id="dict-type-form" class="space-y-3">
+            <input id="dict-type-input" type="text" placeholder="Type what you heard..." class="w-full rounded-xl border border-borderSubtle bg-washi px-4 py-3 font-jp text-base text-ink focus:border-indigoJp focus:bg-white focus:outline-none" />
+            <button type="submit" class="w-full rounded-xl bg-indigoJp py-2.5 text-sm font-bold text-white hover:bg-indigoJpDark">Check Typed Answer</button>
+          </form>
+          <div id="dict-type-feedback" class="mt-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5 ${State.dictMobileTab === 'handwrite' ? 'block' : 'hidden lg:block'}">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-indigoJp">Option B · Handwriting Pad</h3>
+            <div class="flex items-center gap-1.5">
+              <button onclick="togglePadPen()" id="pad-pen-btn" class="rounded-md border border-borderSubtle bg-washi px-2 py-1 text-[11px] font-semibold text-indigoJp">${padPenWidth === 4 ? 'Fine' : 'Brush'}</button>
+              <button onclick="undoPad()" class="rounded-md border border-borderSubtle bg-white px-2 py-1 text-[11px] font-semibold text-indigoJp">↶ Undo</button>
+              <button onclick="clearPad()" class="rounded-md border border-borderSubtle bg-white px-2 py-1 text-[11px] font-semibold text-sakura">✕ Clear</button>
+            </div>
+          </div>
+          <div id="pad-wrap" class="relative overflow-hidden rounded-xl border-2 border-dashed border-borderSubtle bg-washi">
+            <canvas id="handwriting-canvas" style="touch-action:none" class="block w-full cursor-crosshair select-none"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="dict-reveal-box" class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5"></div>
+    </section>
+  `;
+
+  document.getElementById('dict-pool-select').addEventListener('change', (e) => {
+    AudioEngine.stop();
+    State.playingId = null;
+    initDictationQueue(e.target.value);
+    renderDictation();
+  });
+
+  document.getElementById('dict-type-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('dict-type-input').value;
+    if (!val.trim()) return;
+    State.dictTypeResult = checkDictationAnswer(val, item) ? 'correct' : 'wrong';
+    State.dictRevealed = true;
+    renderDictFeedbackAndReveal();
+  });
+
+  renderDictFeedbackAndReveal();
+  requestAnimationFrame(setupHandwritingCanvas);
+}
+
+function renderDictFeedbackAndReveal() {
+  const item = State.dictQueue[State.dictIndex];
+  const fb = document.getElementById('dict-type-feedback');
+  if (fb) {
+    if (State.dictTypeResult === 'correct') {
+      fb.innerHTML = `<div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">✅ Spot on! Exact match — compare below and continue.</div>`;
+    } else if (State.dictTypeResult === 'wrong') {
+      fb.innerHTML = `<div class="rounded-xl border border-sakura/30 bg-sakuraSoft px-3.5 py-2.5 text-xs font-semibold text-sakura">❌ Not quite! Compare with the official answer below and practice again.</div>`;
+    } else {
+      fb.innerHTML = '';
+    }
+  }
+
+  const box = document.getElementById('dict-reveal-box');
+  if (!box) return;
+  if (!State.dictRevealed) {
+    box.innerHTML = `
+      <div class="flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <p class="text-xs text-muted">Finished writing or typing? Reveal the official Japanese text to compare.</p>
+        <button onclick="revealDictAnswer()" class="w-full rounded-xl bg-sakura px-5 py-3 text-sm font-bold text-white shadow-sm sm:w-auto">👁 Reveal Answer &amp; Compare</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="space-y-4">
+        <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-goldJp/30 bg-goldSoft/40 p-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-goldJp">Official Book Answer</span>
+            ${item.japanese !== item.reading ? `<p class="mt-1 font-jp text-sm font-semibold text-sakura">${esc(item.reading)}</p>` : ''}
+            <p class="font-jp text-3xl font-bold text-indigoJp">${esc(item.japanese)}</p>
+            <p class="mt-1 text-sm font-medium text-muted">${esc(item.romaji)} · <span class="text-ink">${esc(item.english)}</span></p>
+          </div>
+          <div class="text-xs text-muted">Session: <strong class="text-emerald-700">${State.dictStats.gotIt} Got it</strong> · <strong class="text-sakura">${State.dictStats.retry} Retry</strong></div>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <button onclick="nextDictCard(true)" class="rounded-xl border border-sakura/40 bg-sakuraSoft py-3 text-sm font-bold text-sakura hover:bg-sakura hover:text-white">↺ Practice Again (Re-queue)</button>
+          <button onclick="nextDictCard(false)" class="rounded-xl bg-indigoJp py-3 text-sm font-bold text-white hover:bg-indigoJpDark">✓ Got it! Next Card →</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function drawCanvas() {
+  const canvas = document.getElementById('handwriting-canvas');
+  if (!canvas || !canvas.width) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.width / dpr;
+  const h = canvas.height / dpr;
+
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#fdfbf5';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#d7dee9';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10);
+  ctx.moveTo(10, h / 2); ctx.lineTo(w - 10, h / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const all = padActiveStroke ? [...padStrokes, padActiveStroke] : padStrokes;
+  for (const s of all) {
+    if (!s.pts.length) continue;
+    ctx.strokeStyle = '#233352';
+    ctx.fillStyle = '#233352';
+    ctx.lineWidth = s.w;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.pts.length === 1) {
+      ctx.beginPath(); ctx.arc(s.pts[0].x, s.pts[0].y, s.w / 2, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(s.pts[0].x, s.pts[0].y);
+      for (let i = 1; i < s.pts.length - 1; i++) {
+        const mx = (s.pts[i].x + s.pts[i + 1].x) / 2;
+        const my = (s.pts[i].y + s.pts[i + 1].y) / 2;
+        ctx.quadraticCurveTo(s.pts[i].x, s.pts[i].y, mx, my);
+      }
+      const last = s.pts[s.pts.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function setupHandwritingCanvas() {
+  const canvas = document.getElementById('handwriting-canvas');
+  const wrap = document.getElementById('pad-wrap');
+  if (!canvas || !wrap) return;
+  const rect = wrap.getBoundingClientRect();
+  if (rect.width < 10) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = rect.width;
+  const cssH = 225;
+  canvas.width = Math.floor(cssW * dpr);
+  canvas.height = Math.floor(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  drawCanvas();
+
+  if (canvas.dataset.bound) return;
+  canvas.dataset.bound = '1';
+
+  const getPt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    padDrawing = true;
+    padActiveStroke = { w: padPenWidth, pts: [getPt(e)] };
+    drawCanvas();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!padDrawing || !padActiveStroke) return;
+    e.preventDefault();
+    padActiveStroke.pts.push(getPt(e));
+    drawCanvas();
+  });
+  const endDraw = () => {
+    if (!padDrawing) return;
+    padDrawing = false;
+    if (padActiveStroke && padActiveStroke.pts.length) padStrokes.push(padActiveStroke);
+    padActiveStroke = null;
+    drawCanvas();
+  };
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+}
+
+window.addEventListener('resize', () => { if (State.tab === 'dictation') setupHandwritingCanvas(); });
+window.togglePadPen = () => { padPenWidth = padPenWidth === 4 ? 6 : 4; const b = document.getElementById('pad-pen-btn'); if (b) b.textContent = padPenWidth === 4 ? 'Fine' : 'Brush'; };
+window.undoPad = () => { padStrokes.pop(); drawCanvas(); };
+window.clearPad = () => { padStrokes = []; drawCanvas(); };
+window.toggleDictHint = () => { State.dictHint = !State.dictHint; renderDictation(); };
+window.setDictMobileTab = (t) => { State.dictMobileTab = t; renderDictation(); };
+window.revealDictAnswer = () => { State.dictRevealed = true; renderDictFeedbackAndReveal(); };
+window.playDictAudio = () => {
+  const item = State.dictQueue[State.dictIndex];
+  if (State.playingId === item.id) { AudioEngine.stop(); State.playingId = null; renderDictation(); return; }
+  AudioEngine.play({
+    itemId: item.id,
+    text: item.reading || item.japanese,
+    rate: State.dictRate,
+    loop: State.dictLoop,
+    onStart: () => { State.playingId = item.id; renderDictation(); },
+    onEnd: () => { if (State.playingId === item.id) { State.playingId = null; renderDictation(); } }
+  });
+};
+window.toggleDictRate = () => { State.dictRate = State.dictRate === 1.0 ? 0.7 : 1.0; renderDictation(); };
+window.toggleDictLoop = () => { State.dictLoop = !State.dictLoop; renderDictation(); };
+window.nextDictCard = (requeue) => {
+  AudioEngine.stop();
+  State.playingId = null;
+  const current = State.dictQueue[State.dictIndex];
+  if (requeue) {
+    State.dictQueue.push(current);
+    State.dictStats.retry += 1;
+  } else {
+    State.dictStats.gotIt += 1;
+    State.mastered.add(current.id);
+    saveMastered();
+  }
+  State.dictIndex = (State.dictIndex + 1) % State.dictQueue.length;
+  State.dictRevealed = false;
+  State.dictTypeResult = null;
+  padStrokes = [];
+  renderDictation();
+  setTimeout(() => { window.playDictAudio(); }, 250);
+};
+
+function buildQuizQuestion(autoPlay) {
+  let pool = ALL_ITEMS;
+  if (State.quizPool === 'greetings') pool = GREETINGS;
+  else if (State.quizPool !== 'all') pool = VOCAB_ITEMS.filter(v => v.chapter === State.quizPool);
+  if (pool.length < 4) pool = ALL_ITEMS;
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const target = shuffled[0];
+  const options = [target, ...shuffled.slice(1, 4)].sort(() => Math.random() - 0.5);
+  State.quizQ = { target, options };
+  State.quizPicked = null;
+
+  if (autoPlay) {
+    AudioEngine.play({ itemId: target.id, text: target.reading || target.japanese, rate: State.quizRate });
+  }
+}
+
+function renderQuiz() {
+  if (!State.quizQ) buildQuizQuestion(false);
+  const { target, options } = State.quizQ;
+  const st = State.quizStats;
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+
+  const poolOpts = [
+    `<option value="all" ${State.quizPool === 'all' ? 'selected' : ''}>All Book Audio (${ALL_ITEMS.length})</option>`,
+    `<option value="greetings" ${State.quizPool === 'greetings' ? 'selected' : ''}>Level 0 · Greetings</option>`,
+    ...VOCAB_CHAPTERS.map(c => `<option value="${c.id}" ${State.quizPool === c.id ? 'selected' : ''}>Ch ${c.id} · ${c.title}</option>`)
+  ].join('');
+
+  const cardsHtml = options.map(opt => {
+    const picked = State.quizPicked === opt.id;
+    const isT = opt.id === target.id;
+    let cls = 'border-borderSubtle bg-washi/60 hover:border-indigoJp hover:bg-white';
+    let badge = '';
+    if (State.quizPicked) {
+      if (isT) { cls = 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200'; badge = '✅'; }
+      else if (picked) { cls = 'border-sakura bg-sakuraSoft ring-2 ring-sakura/20'; badge = '❌'; }
+      else { cls = 'border-borderSubtle/60 bg-washi/40 opacity-55'; }
+    }
+    return `
+      <button onclick="pickQuizOption('${opt.id}')" ${State.quizPicked ? 'disabled' : ''} class="flex flex-col items-start rounded-xl border p-4 text-left transition ${cls}">
+        <div class="flex w-full items-start justify-between gap-2">
+          <div>
+            <p class="font-jp text-lg font-bold text-indigoJp">${esc(opt.japanese)}</p>
+            ${State.showRomaji ? `<p class="text-xs font-medium text-muted">${esc(opt.romaji)}</p>` : ''}
+          </div>
+          <span class="text-base">${badge}</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold text-ink">${esc(opt.english)}</p>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('app-main').innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Listening Comprehension Drill</span>
+            <h2 class="text-lg font-bold text-indigoJp">Quick Listening Quiz</h2>
+          </div>
+          <select id="quiz-pool-select" class="rounded-xl border border-borderSubtle bg-washi px-3 py-2 text-xs font-semibold text-indigoJp">${poolOpts}</select>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🔥 Streak</div><div class="mt-0.5 text-xl font-bold text-indigoJp">${st.streak}</div></div>
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🎯 Accuracy</div><div class="mt-0.5 text-xl font-bold text-indigoJp">${acc}%</div></div>
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🏆 Best</div><div class="mt-0.5 text-xl font-bold text-goldJp">${st.best}</div></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center rounded-2xl border border-borderSubtle bg-white p-5 text-center shadow-editorial sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted">Listen carefully &amp; tap the matching card</p>
+        <div class="mt-4 flex items-center gap-2.5">
+          <button onclick="playQuizPrompt()" class="rounded-2xl bg-indigoJp px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-indigoJpDark sm:text-base">🔊 Play Audio Clip</button>
+          <button onclick="toggleQuizRate()" class="rounded-xl border px-3.5 py-3.5 text-xs font-bold ${State.quizRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">${State.quizRate === 0.7 ? '0.7x' : '1.0x'}</button>
+        </div>
+        <div class="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">${cardsHtml}</div>
+        ${State.quizPicked ? `
+          <div class="mt-6 flex w-full flex-col items-center justify-between gap-3 rounded-xl border border-borderSubtle bg-washi p-3.5 sm:flex-row">
+            <p class="text-left text-xs text-ink"><strong class="text-indigoJp">Hinglish Note:</strong> ${esc(target.hinglish)}</p>
+            <button onclick="nextQuizQuestion()" class="w-full shrink-0 rounded-xl bg-sakura px-5 py-2.5 text-sm font-bold text-white sm:w-auto">Next Question →</button>
+          </div>
+        ` : ''}
+      </div>
+    </section>
+  `;
+
+  document.getElementById('quiz-pool-select').addEventListener('change', (e) => {
+    State.quizPool = e.target.value;
+    buildQuizQuestion(false);
+    renderQuiz();
+  });
+}
+
+window.playQuizPrompt = () => {
+  if (!State.quizQ) return;
+  const t = State.quizQ.target;
+  AudioEngine.play({ itemId: t.id, text: t.reading || t.japanese, rate: State.quizRate });
+};
+window.toggleQuizRate = () => { State.quizRate = State.quizRate === 1.0 ? 0.7 : 1.0; renderQuiz(); };
+window.pickQuizOption = (id) => {
+  if (State.quizPicked || !State.quizQ) return;
+  State.quizPicked = id;
+  const ok = id === State.quizQ.target.id;
+  State.quizStats.answered += 1;
+  if (ok) {
+    State.quizStats.correct += 1;
+    State.quizStats.streak += 1;
+    if (State.quizStats.streak > State.quizStats.best) {
+      State.quizStats.best = State.quizStats.streak;
+      try { localStorage.setItem('takumi_n5_best_v1', String(State.quizStats.best)); } catch {}
+    }
+  } else {
+    State.quizStats.streak = 0;
+  }
+  renderQuiz();
+};
+window.nextQuizQuestion = () => { buildQuizQuestion(true); renderQuiz(); };
+
+function renderMain() {
+  if (State.tab === 'browse') renderBrowseShell();
+  else if (State.tab === 'kana') renderKana();
+  else if (State.tab === 'shadowing') renderShadowing();
+  else if (State.tab === 'dictation') renderDictation();
+  else if (State.tab === 'quiz') renderQuiz();
+}
+
+document.getElementById('copy-qr-btn').addEventListener('click', async () => {
+  const lbl = document.getElementById('copy-qr-label');
+  try { await navigator.clipboard.writeText(location.href); } catch {}
+  lbl.textContent = 'Copied!';
+  setTimeout(() => { lbl.textContent = 'QR Link'; }, 1800);
+});
+
+updateHeaderProgress();
+syncURL();
+renderNav();
+renderMain();
+</script>
+</body>
+</html>
+```
