@@ -1,127 +1,1535 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#233352">
-  <title>Takumi Japanese N5</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKUMI_JP · JLPT N5 Audio Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoJp: '#233352',
+            indigoJpDark: '#17233a',
+            washi: '#fdfbf5',
+            sakura: '#c94a63',
+            sakuraSoft: '#fdf0f3',
+            goldJp: '#b58124',
+            goldSoft: '#fbf5e6',
+            borderSubtle: '#e5dfd1',
+            ink: '#1e2430',
+            muted: '#646e82'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            jp: ['"Noto Sans JP"', '"Hiragino Sans"', 'Meiryo', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 2px 10px -2px rgba(35, 51, 82, 0.06), 0 1px 3px rgba(35, 51, 82, 0.04)',
+            editorialHover: '0 10px 24px -8px rgba(35, 51, 82, 0.14), 0 2px 6px rgba(35, 51, 82, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root { --ink:#233352; --muted:#667085; --paper:#fdfbf5; --white:#fff; --border:#dde3ed; --pink:#e78aa4; --gold:#c4933b; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); }
-    button,input,select { font:inherit; }
-    button { cursor:pointer; }
-    .shell { max-width:1100px; margin:auto; padding:18px 16px 90px; }
-    header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--border); background:rgba(253,251,245,.96); backdrop-filter:blur(10px); }
-    .header-inner { max-width:1100px; margin:auto; height:68px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; }
-    .brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:var(--ink); color:#fff; }
-    .progress { border:1px solid var(--border); border-radius:999px; background:#fff; padding:7px 11px; font-size:12px; white-space:nowrap; }
-    nav { display:flex; gap:6px; }
-    nav button { border:0; border-radius:10px; background:transparent; color:var(--ink); padding:9px 12px; font-weight:700; }
-    nav button.active { background:var(--ink); color:#fff; }
-    .card { background:#fff; border:1px solid var(--border); border-radius:18px; padding:18px; box-shadow:0 8px 24px rgba(35,51,82,.06); }
-    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-    .search { min-width:min(420px,100%); flex:1; }
-    input,select { width:100%; border:1px solid var(--border); border-radius:10px; background:#fff; color:var(--ink); padding:10px 12px; }
-    .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .pill { border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--ink); padding:7px 11px; font-size:12px; font-weight:700; }
-    .pill.active { border-color:var(--ink); background:var(--ink); color:#fff; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
-    .item { display:flex; flex-direction:column; justify-content:space-between; min-height:220px; }
-    .jp { font-size:27px; font-weight:800; margin:8px 0 2px; }
-    .reading { color:var(--pink); font-size:13px; }
-    .romaji { color:var(--muted); font-size:13px; }
-    .english { margin-top:14px; font-weight:800; }
-    .hinglish { margin-top:8px; border-radius:10px; background:var(--paper); padding:10px; color:var(--muted); font-size:12px; }
-    .actions { display:flex; align-items:center; justify-content:flex-end; gap:7px; margin-top:14px; border-top:1px solid var(--border); padding-top:12px; }
-    .btn { border:1px solid var(--border); border-radius:9px; background:#fff; color:var(--ink); padding:8px 11px; font-weight:800; }
-    .btn.primary { border-color:var(--ink); background:var(--ink); color:#fff; }
-    .btn.pink { border-color:var(--pink); background:var(--pink); color:#fff; }
-    .empty { grid-column:1/-1; text-align:center; padding:50px 10px; color:var(--muted); }
-    .mobile-nav { display:none; }
-    .kana-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
-    .kana { min-height:85px; border:1px solid var(--border); border-radius:12px; background:#fff; color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; }
-    .kana strong { font-size:24px; }
-    .kana small { color:var(--muted); }
-    .quiz-options { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    .option { text-align:left; min-height:105px; }
-    .option.correct { border-color:#45a16a; background:#edf8f1; }
-    .option.wrong { border-color:var(--pink); background:#fff1f4; }
-    .hidden { display:none !important; }
-    @media(max-width:760px) {
-      .shell { padding:12px 10px 82px; }
-      #top-nav { display:none; }
-      .grid,.quiz-options { grid-template-columns:1fr; }
-      .kana-grid { gap:5px; }
-      .kana { min-height:68px; }
-      .mobile-nav { display:grid; position:fixed; z-index:30; left:8px; right:8px; bottom:8px; grid-template-columns:repeat(5,1fr); border:1px solid var(--border); border-radius:16px; background:rgba(255,255,255,.96); box-shadow:0 8px 30px rgba(35,51,82,.14); padding:5px; }
-      .mobile-nav button { border:0; border-radius:10px; background:transparent; color:var(--muted); padding:7px 2px; font-size:10px; }
-      .mobile-nav button.active { background:#edf0f7; color:var(--ink); font-weight:800; }
+    body {
+      background-color: #fdfbf5;
+      color: #1e2430;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-<header>
-  <div class="header-inner">
-    <div class="brand"><span class="brand-mark">あ</span><span>Takumi JP · N5</span></div>
-    <nav id="top-nav"></nav>
-    <div class="progress" id="progress">★ 0 / 0</div>
-  </div>
-</header>
-<main class="shell" id="app"></main>
-<nav class="mobile-nav" id="mobile-nav"></nav>
+<body class="min-h-screen bg-washi text-ink antialiased">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 border-b border-borderSubtle bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigoJp font-jp text-lg font-bold text-white shadow-sm">
+          匠
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="truncate text-sm font-extrabold tracking-tight text-indigoJp sm:text-base">TAKUMI_JP · N5 Audio</h1>
+            <span class="hidden rounded-md bg-sakuraSoft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sakura sm:inline-block">Book Edition</span>
+          </div>
+          <p class="truncate text-[11px] text-muted">Native Audio · Kana · Shadowing · Dictation · Quiz</p>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <div id="header-progress-pill" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-washi px-2.5 py-1.5 text-xs font-bold text-indigoJp">
+          <span class="text-goldJp">★</span><span>0/0 (0%)</span>
+        </div>
+        <button id="copy-qr-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-indigoJp/20 bg-indigoJp/5 px-2.5 py-1.5 text-xs font-semibold text-indigoJp transition hover:bg-indigoJp hover:text-white" title="Copy current deep-link URL for Book QR Code">
+          <span>🔗</span><span id="copy-qr-label">QR Link</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Tablet Tab Bar -->
+    <div class="hidden border-t border-borderSubtle/70 bg-white/80 sm:block">
+      <nav id="top-nav" class="no-scrollbar mx-auto flex max-w-5xl items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6" aria-label="Primary sections"></nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="mx-auto max-w-5xl px-4 pb-24 pt-5 sm:px-6 sm:pb-12 sm:pt-6"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 gap-1 border-t border-borderSubtle bg-white/95 px-2 py-1.5 backdrop-blur-md sm:hidden" aria-label="Mobile sections"></nav>
+
 <script>
-const GREETINGS=[
-  {id:'greet_01',japanese:'こんにちは',reading:'こんにちは',romaji:'konnichiwa',english:'Hello / Good afternoon',hinglish:'Namaste / Good afternoon'},
-  {id:'greet_02',japanese:'おはようございます',reading:'おはようございます',romaji:'ohayou gozaimasu',english:'Good morning (polite)',hinglish:'Shubh prabhat'},
-  {id:'greet_03',japanese:'こんばんは',reading:'こんばんは',romaji:'konbanwa',english:'Good evening',hinglish:'Shubh sandhya'},
-  {id:'greet_04',japanese:'ありがとうございます',reading:'ありがとうございます',romaji:'arigatou gozaimasu',english:'Thank you (polite)',hinglish:'Bahut dhanyavaad'},
-  {id:'greet_05',japanese:'すみません',reading:'すみません',romaji:'sumimasen',english:'Excuse me / Sorry',hinglish:'Maaf kijiye / Excuse me'},
-  {id:'greet_06',japanese:'はじめまして',reading:'はじめまして',romaji:'hajimemashite',english:'Nice to meet you',hinglish:'Pehli baar milkar khushi hui'}
+const KANA_DATA = {
+  vowels: ['a', 'i', 'u', 'e', 'o'],
+  rows: [
+    {
+      rowLabel: 'a',
+      cells: [
+        { id: 'kana_a', h: 'あ', k: 'ア', r: 'a', tip: 'Hindi "अ/आ" ke beech ka saaf "aa" sound (jaise "car" ka a).' },
+        { id: 'kana_i', h: 'い', k: 'イ', r: 'i', tip: 'Chhota aur crisp "ee" (jaise "eat" me, par chhota).' },
+        { id: 'kana_u', h: 'う', k: 'ウ', r: 'u', tip: 'Lips ko zyada gol kiye bina halka "oo" (jaise "put").' },
+        { id: 'kana_e', h: 'え', k: 'エ', r: 'e', tip: 'Hindi "ए" jaisa saaf sound (jaise "pet").' },
+        { id: 'kana_o', h: 'お', k: 'オ', r: 'o', tip: 'Saaf "ओ" sound, bilkul gol aur short.' }
+      ]
+    },
+    {
+      rowLabel: 'k',
+      cells: [
+        { id: 'kana_ka', h: 'か', k: 'カ', r: 'ka', tip: 'Hindi "क + आ" = ka.' },
+        { id: 'kana_ki', h: 'き', k: 'キ', r: 'ki', tip: 'Hindi "की" (short) = ki.' },
+        { id: 'kana_ku', h: 'く', k: 'ク', r: 'ku', tip: 'Hindi "कु" = ku.' },
+        { id: 'kana_ke', h: 'け', k: 'ケ', r: 'ke', tip: 'Hindi "के" = ke.' },
+        { id: 'kana_ko', h: 'こ', k: 'コ', r: 'ko', tip: 'Hindi "को" = ko.' }
+      ]
+    },
+    {
+      rowLabel: 's',
+      cells: [
+        { id: 'kana_sa', h: 'さ', k: 'サ', r: 'sa', tip: 'Hindi "स" = sa.' },
+        { id: 'kana_shi', h: 'し', k: 'シ', r: 'shi', tip: '"si" nahi, "shi" (शी) bola jata hai.' },
+        { id: 'kana_su', h: 'す', k: 'ス', r: 'su', tip: 'Hindi "सु", kai baar word ke end me halka silent (desu -> des).' },
+        { id: 'kana_se', h: 'せ', k: 'セ', r: 'se', tip: 'Hindi "से" = se.' },
+        { id: 'kana_so', h: 'そ', k: 'ソ', r: 'so', tip: 'Hindi "सो" = so.' }
+      ]
+    },
+    {
+      rowLabel: 't',
+      cells: [
+        { id: 'kana_ta', h: 'た', k: 'タ', r: 'ta', tip: 'Soft "त" (English "t" aur Hindi "त" ke beech).' },
+        { id: 'kana_chi', h: 'ち', k: 'チ', r: 'chi', tip: '"ti" nahi, "chi" (ची) bola jata hai.' },
+        { id: 'kana_tsu', h: 'つ', k: 'ツ', r: 'tsu', tip: '"cats" ke end me jo "ts" aata hai + u = tsu.' },
+        { id: 'kana_te', h: 'て', k: 'テ', r: 'te', tip: 'Soft "ते" = te.' },
+        { id: 'kana_to', h: 'と', k: 'ト', r: 'to', tip: 'Soft "तो" = to.' }
+      ]
+    },
+    {
+      rowLabel: 'n',
+      cells: [
+        { id: 'kana_na', h: 'な', k: 'ナ', r: 'na', tip: 'Hindi "ना" (short) = na.' },
+        { id: 'kana_ni', h: 'に', k: 'ニ', r: 'ni', tip: 'Hindi "नि" = ni.' },
+        { id: 'kana_nu', h: 'ぬ', k: 'ヌ', r: 'nu', tip: 'Hindi "नु" = nu.' },
+        { id: 'kana_ne', h: 'ね', k: 'ネ', r: 'ne', tip: 'Hindi "ने" = ne.' },
+        { id: 'kana_no', h: 'の', k: 'ノ', r: 'no', tip: 'Hindi "नो" = no.' }
+      ]
+    },
+    {
+      rowLabel: 'h',
+      cells: [
+        { id: 'kana_ha', h: 'は', k: 'ハ', r: 'ha', tip: 'Normal me "ha", par topic particle ke roop me "wa" padhte hain.' },
+        { id: 'kana_hi', h: 'ひ', k: 'ヒ', r: 'hi', tip: 'Hindi "हि" = hi.' },
+        { id: 'kana_fu', h: 'ふ', k: 'フ', r: 'fu', tip: 'Dono hothon ke beech se hawa nikaal kar halka "fu/hu" (daant nahi lagane).' },
+        { id: 'kana_he', h: 'へ', k: 'ヘ', r: 'he', tip: 'Normal me "he", par direction particle me "e" padhte hain.' },
+        { id: 'kana_ho', h: 'ほ', k: 'ホ', r: 'ho', tip: 'Hindi "हो" = ho.' }
+      ]
+    },
+    {
+      rowLabel: 'm',
+      cells: [
+        { id: 'kana_ma', h: 'ま', k: 'マ', r: 'ma', tip: 'Hindi "म" = ma.' },
+        { id: 'kana_mi', h: 'み', k: 'ミ', r: 'mi', tip: 'Hindi "मि" = mi.' },
+        { id: 'kana_mu', h: 'む', k: 'ム', r: 'mu', tip: 'Hindi "मु" = mu.' },
+        { id: 'kana_me', h: 'め', k: 'メ', r: 'me', tip: 'Hindi "मे" = me.' },
+        { id: 'kana_mo', h: 'も', k: 'モ', r: 'mo', tip: 'Hindi "मो" = mo.' }
+      ]
+    },
+    {
+      rowLabel: 'y',
+      cells: [
+        { id: 'kana_ya', h: 'や', k: 'ヤ', r: 'ya', tip: 'Hindi "य" = ya.' },
+        null,
+        { id: 'kana_yu', h: 'ゆ', k: 'ユ', r: 'yu', tip: 'Hindi "यु" = yu.' },
+        null,
+        { id: 'kana_yo', h: 'よ', k: 'ヨ', r: 'yo', tip: 'Hindi "यो" = yo.' }
+      ]
+    },
+    {
+      rowLabel: 'r',
+      cells: [
+        { id: 'kana_ra', h: 'ら', k: 'ラ', r: 'ra', tip: 'Jeebh ko upar halka tap karein — "R" aur "L" ke beech ka sound.' },
+        { id: 'kana_ri', h: 'り', k: 'リ', r: 'ri', tip: 'Soft tap "ri/li" sound.' },
+        { id: 'kana_ru', h: 'る', k: 'ル', r: 'ru', tip: 'Soft tap "ru/lu" sound.' },
+        { id: 'kana_re', h: 'れ', k: 'レ', r: 're', tip: 'Soft tap "re/le" sound.' },
+        { id: 'kana_ro', h: 'ろ', k: 'ロ', r: 'ro', tip: 'Soft tap "ro/lo" sound.' }
+      ]
+    },
+    {
+      rowLabel: 'w',
+      cells: [
+        { id: 'kana_wa', h: 'わ', k: 'ワ', r: 'wa', tip: 'Soft "वा" = wa.' },
+        null,
+        null,
+        null,
+        { id: 'kana_wo', h: 'を', k: 'ヲ', r: 'o (wo)', tip: 'Object particle ke roop me use hota hai, pronunciation "o" hoti hai.' }
+      ]
+    },
+    {
+      rowLabel: 'n',
+      cells: [
+        { id: 'kana_n', h: 'ん', k: 'ン', r: 'n', tip: 'Akelapan wala "n" (nasal n/m sound), ek poori beat leta hai.' },
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+};
+
+const GREETINGS = [
+  { id: 'greet_01', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'おはようございます', reading: 'おはようございます', romaji: 'Ohayō gozaimasu', english: 'Good morning (polite)', hinglish: 'Subah ki polite namaste (doston ko sirf "Ohayō").', exampleJp: '先生、おはようございます！', exampleEn: 'Good morning, teacher!' },
+  { id: 'greet_02', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'こんにちは', reading: 'こんにちは', romaji: 'Konnichiwa', english: 'Hello / Good afternoon', hinglish: 'Din ke samay "Hello / Namaste" (aakhiri は ko "wa" padhte hain).', exampleJp: '田中さん、こんにちは。', exampleEn: 'Hello, Tanaka-san.' },
+  { id: 'greet_03', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'こんばんは', reading: 'こんばんは', romaji: 'Konbanwa', english: 'Good evening', hinglish: 'Shaam ya raat ko milne par "Good evening".', exampleJp: 'こんばんは、お元気ですか。', exampleEn: 'Good evening, how are you?' },
+  { id: 'greet_04', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'おやすみなさい', reading: 'おやすみなさい', romaji: 'Oyasuminasai', english: 'Good night', hinglish: 'Sone se pehle "Good night" (casual me sirf "Oyasumi").', exampleJp: 'また明日。おやすみなさい。', exampleEn: 'See you tomorrow. Good night.' },
+  { id: 'greet_05', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ありがとうございます', reading: 'ありがとうございます', romaji: 'Arigatō gozaimasu', english: 'Thank you very much', hinglish: 'Polite "Bahut shukriya" (doston ko sirf "Arigatō").', exampleJp: 'いつもありがとうございます。', exampleEn: 'Thank you as always.' },
+  { id: 'greet_06', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'どういたしまして', reading: 'どういたしまして', romaji: 'Dō itashimashite', english: "You're welcome", hinglish: 'Koi baat nahi / Welcome (thank you ka polite jawab).', exampleJp: 'いいえ、どういたしまして。', exampleEn: 'No, you are welcome.' },
+  { id: 'greet_07', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'すみません', reading: 'すみません', romaji: 'Sumimasen', english: 'Excuse me / Sorry', hinglish: 'Japan ka sabse zaroori word — "Excuse me", "Sorry" aur halka "Thanks" teeno me chalta hai.', exampleJp: 'すみません、駅はどこですか。', exampleEn: 'Excuse me, where is the station?' },
+  { id: 'greet_08', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ごめんなさい', reading: 'ごめんなさい', romaji: 'Gomennasai', english: "I'm sorry", hinglish: 'Dil se maafi maangna (doston ya family me "Gomen ne").', exampleJp: '遅れてごめんなさい。', exampleEn: 'I am sorry for being late.' },
+  { id: 'greet_09', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'お願いします', reading: 'おねがいします', romaji: 'Onegaishimasu', english: 'Please (request)', hinglish: 'Kuch order karne ya request karne ke liye "Please".', exampleJp: '水を一つお願いします。', exampleEn: 'One water, please.' },
+  { id: 'greet_10', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'はじめまして', reading: 'はじめまして', romaji: 'Hajimemashite', english: 'Nice to meet you', hinglish: 'Pehli baar kisi se milne par sabse pehle yahi bolte hain.', exampleJp: 'はじめまして、どうぞよろしく。', exampleEn: 'Nice to meet you, pleased to meet you.' },
+  { id: 'greet_11', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'いただきます', reading: 'いただきます', romaji: 'Itadakimasu', english: 'Thank you for the meal (before eating)', hinglish: 'Khaana shuru karne se pehle haath jodkar bolte hain.', exampleJp: 'おいしそう！いただきます。', exampleEn: 'Looks delicious! Let us eat.' },
+  { id: 'greet_12', chapter: '00', theme: 'Greetings', level: 'Level 0', japanese: 'ごちそうさまでした', reading: 'ごちそうさまでした', romaji: 'Gochisōsama deshita', english: 'Thank you for the meal (after eating)', hinglish: 'Khaana khatam karne ke baad shukriya bolne ke liye.', exampleJp: 'とてもおいしかったです。ごちそうさまでした。', exampleEn: 'It was very delicious. Thank you for the meal.' }
 ];
-const VOCAB=[
-  {id:'vocab_01_01',chapter:'01',japanese:'水',reading:'みず',romaji:'mizu',english:'Water',hinglish:'Paani'},
-  {id:'vocab_01_02',chapter:'01',japanese:'食べる',reading:'たべる',romaji:'taberu',english:'To eat',hinglish:'Khana khaana'},
-  {id:'vocab_01_03',chapter:'01',japanese:'飲む',reading:'のむ',romaji:'nomu',english:'To drink',hinglish:'Peena'},
-  {id:'vocab_02_01',chapter:'02',japanese:'学校',reading:'がっこう',romaji:'gakkou',english:'School',hinglish:'Vidyalaya'},
-  {id:'vocab_02_02',chapter:'02',japanese:'先生',reading:'せんせい',romaji:'sensei',english:'Teacher',hinglish:'Adhyapak'},
-  {id:'vocab_02_03',chapter:'02',japanese:'友達',reading:'ともだち',romaji:'tomodachi',english:'Friend',hinglish:'Dost'},
-  {id:'vocab_03_01',chapter:'03',japanese:'駅',reading:'えき',romaji:'eki',english:'Station',hinglish:'Station / Railway station'},
-  {id:'vocab_03_02',chapter:'03',japanese:'電車',reading:'でんしゃ',romaji:'densha',english:'Train',hinglish:'Railway train'},
-  {id:'vocab_04_01',chapter:'04',japanese:'明日',reading:'あした',romaji:'ashita',english:'Tomorrow',hinglish:'Kal'},
-  {id:'vocab_04_02',chapter:'04',japanese:'今日',reading:'きょう',romaji:'kyou',english:'Today',hinglish:'Aaj'},
-  {id:'vocab_05_01',chapter:'05',japanese:'忙しい',reading:'いそがしい',romaji:'isogashii',english:'Busy',hinglish:'Vyast'},
-  {id:'vocab_05_02',chapter:'05',japanese:'静か',reading:'しずか',romaji:'shizuka',english:'Quiet / Peaceful',hinglish:'Shaant'},
-  {id:'vocab_06_01',chapter:'06',japanese:'便利',reading:'べんり',romaji:'benri',english:'Convenient / Handy',hinglish:'Suvidhajanak'},
-  {id:'vocab_06_02',chapter:'06',japanese:'元気',reading:'げんき',romaji:'genki',english:'Healthy / Energetic',hinglish:'Fit aur energetic'}
+
+const VOCAB_CHAPTERS = [
+  { id: '01', title: 'People & Identity' },
+  { id: '02', title: 'Time & Days' },
+  { id: '03', title: 'Food & Drink' },
+  { id: '04', title: 'Places & Travel' },
+  { id: '05', title: 'Daily Verbs' },
+  { id: '06', title: 'Adjectives' }
 ];
-const ITEMS=[...GREETINGS,...VOCAB];
-const KANA=[['あ','a','ア'],['い','i','イ'],['う','u','ウ'],['え','e','エ'],['お','o','オ'],['か','ka','カ'],['き','ki','キ'],['く','ku','ク'],['け','ke','ケ'],['こ','ko','コ'],['さ','sa','サ'],['し','shi','シ'],['す','su','ス'],['せ','se','セ'],['そ','so','ソ']];
-const TABS=[['browse','📖','Browse'],['kana','あ','Kana'],['shadow','🎙','Shadow'],['dictation','✍','Write'],['quiz','🎯','Quiz']];
-const state={tab:'browse',query:'',category:'all',chapter:'all',mastered:new Set(loadSet()),quizQ:null,quizPicked:null,quizStats:{answered:0,correct:0,streak:0}};
-function loadSet(){try{return JSON.parse(localStorage.getItem('takumi_mastered')||'[]')}catch{return[]}}
-function saveSet(){try{localStorage.setItem('takumi_mastered',JSON.stringify([...state.mastered]))}catch{}}
-function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]))}
-function speak(text){if(!('speechSynthesis' in window)){alert('Text-to-speech is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}
-function renderNav(){const html=TABS.map(t=>`<button class="${state.tab===t[0]?'active':''}" onclick="switchTab('${t[0]}')"><span>${t[1]} </span><span>${t[2]}</span></button>`).join('');topNav=document.getElementById('top-nav');topNav.innerHTML=html;document.getElementById('mobile-nav').innerHTML=TABS.map(t=>`<button class="${state.tab===t[0]?'active':''}" onclick="switchTab('${t[0]}')"><div>${t[1]}</div>${t[2]}</button>`).join('');document.getElementById('progress').textContent=`★ ${state.mastered.size} / ${ITEMS.length}`}
-window.switchTab=function(tab){speechSynthesis&&speechSynthesis.cancel();state.tab=tab;renderNav();render()};
-function filtered(){const q=state.query.toLowerCase();return ITEMS.filter(x=>{if(state.category==='greetings'&&x.id.indexOf('greet')!==0)return false;if(state.category==='vocab'&&x.id.indexOf('greet')===0)return false;if(state.category==='vocab'&&state.chapter!=='all'&&x.chapter!==state.chapter)return false;return !q||[x.japanese,x.reading,x.romaji,x.english,x.hinglish].some(v=>String(v||'').toLowerCase().includes(q))})}
-function renderBrowse(){const app=document.getElementById('app');const chapters=['all',...new Set(VOCAB.map(v=>v.chapter))];app.innerHTML=`<section class="card"><div class="toolbar"><input class="search" id="search" value="${esc(state.query)}" placeholder="Search Japanese, Romaji, English, or Hinglish"></div><div class="pills"><button class="pill ${state.category==='all'?'active':''}" onclick="setCategory('all')">All (${ITEMS.length})</button><button class="pill ${state.category==='greetings'?'active':''}" onclick="setCategory('greetings')">Greetings (${GREETINGS.length})</button><button class="pill ${state.category==='vocab'?'active':''}" onclick="setCategory('vocab')">Vocabulary (${VOCAB.length})</button></div>${state.category==='vocab'?`<div class="pills">${chapters.map(c=>`<button class="pill ${state.chapter===c?'active':''}" onclick="setChapter('${c}')">${c==='all'?'All Chapters':'Chapter '+c}</button>`).join('')}</div>`:''}</section><div class="grid" id="cards"></div>`;document.getElementById('search').addEventListener('input',e=>{state.query=e.target.value;renderCards()});renderCards()}
-window.setCategory=c=>{state.category=c;if(c!=='vocab')state.chapter='all';renderBrowse()};window.setChapter=c=>{state.chapter=c;renderBrowse()};
-function renderCards(){const cards=document.getElementById('cards');if(!cards)return;const list=filtered();cards.innerHTML=list.length?list.map(x=>`<article class="card item"><div><div class="reading">${esc(x.reading)}</div><h2 class="jp">${esc(x.japanese)}</h2><div class="romaji">${esc(x.romaji)}</div><div class="english">${esc(x.english)}</div><div class="hinglish">✦ ${esc(x.hinglish)}</div></div><div class="actions"><button class="btn" onclick="toggleMastered('${x.id}')">${state.mastered.has(x.id)?'★ Mastered':'☆ Master'}</button><button class="btn primary" onclick="speak('${esc(x.reading)}')">▶ Play</button></div></article>`).join(''):'<div class="empty card">No matching phrases found.</div>'}
-window.toggleMastered=id=>{state.mastered.has(id)?state.mastered.delete(id):state.mastered.add(id);saveSet();renderNav();renderCards()};
-function renderKana(){const app=document.getElementById('app');app.innerHTML=`<section class="card"><h2>Hiragana &amp; Katakana</h2><p>Tap a tile to hear the Japanese pronunciation.</p><div class="kana-grid">${KANA.map(k=>`<button class="kana" onclick="speak('${k[0]}')"><strong>${k[0]} / ${k[2]}</strong><small>${k[1]}</small></button>`).join('')}</div></section>`}
-function renderShadow(){const app=document.getElementById('app');app.innerHTML=`<section class="card"><h2>Shadowing Practice</h2><p>Listen and repeat the phrase line by line.</p><div class="grid">${GREETINGS.map(x=>`<article class="card"><h3 class="jp">${esc(x.japanese)}</h3><div class="romaji">${esc(x.romaji)}</div><div class="english">${esc(x.english)}</div><div class="actions"><button class="btn primary" onclick="speak('${esc(x.reading)}')">▶ Repeat</button></div></article>`).join('')}</div></section>`}
-function renderDictation(){const app=document.getElementById('app');if(!state.dictItem)state.dictItem=GREETINGS[Math.floor(Math.random()*GREETINGS.length)];const x=state.dictItem;app.innerHTML=`<section class="card"><h2>Listen &amp; Write</h2><div class="actions" style="justify-content:flex-start;border:0;padding:0"><button class="btn primary" onclick="speak('${esc(x.reading)}')">▶ Play</button><button class="btn" onclick="revealDictation()">Reveal</button></div><div id="dict-answer" class="hidden"><h3 class="jp">${esc(x.japanese)}</h3><div>${esc(x.romaji)} · ${esc(x.english)}</div></div><input id="dict-input" placeholder="Type the Japanese or Romaji" style="margin-top:14px"><button class="btn pink" style="margin-top:10px" onclick="checkDictation()">Check Answer</button><div id="dict-feedback"></div></section>`}
-window.revealDictation=()=>document.getElementById('dict-answer').classList.remove('hidden');
-window.checkDictation=()=>{const x=state.dictItem;const clean=s=>String(s||'').toLowerCase().replace(/[\s.,!?。、]/g,'');const val=clean(document.getElementById('dict-input').value);const good=[clean(x.japanese),clean(x.reading),clean(x.romaji)].includes(val);document.getElementById('dict-feedback').innerHTML=`<p><strong>${good?'✅ Correct':'❌ Try again'}</strong></p>`;if(good){state.mastered.add(x.id);saveSet();renderNav()}document.getElementById('dict-answer').classList.remove('hidden')};
-function buildQuiz(){const pool=[...ITEMS].sort(()=>Math.random-.5);const target=pool[0];const options=[target,...pool.slice(1,4)].sort(()=>Math.random-.5);state.quizQ={target,options};state.quizPicked=null}
-function renderQuiz(){if(!state.quizQ)buildQuiz();const q=state.quizQ;const app=document.getElementById('app');app.innerHTML=`<section class="card"><h2>Listening Quiz</h2><p>Listen carefully and choose the matching phrase.</p><div class="actions" style="justify-content:flex-start;border:0;padding:0"><button class="btn primary" onclick="speak('${esc(q.target.reading)}')">🔊 Play Audio</button></div><div class="quiz-options" style="margin-top:14px">${q.options.map(x=>{let cls='';if(state.quizPicked){if(x.id===q.target.id)cls='correct';else if(x.id===state.quizPicked)cls='wrong'}return `<button class="card option ${cls}" ${state.quizPicked?'disabled':''} onclick="pickQuiz('${x.id}')"><strong class="jp">${esc(x.japanese)}</strong><div class="romaji">${esc(x.romaji)}</div><div>${esc(x.english)}</div></button>`}).join('')}</div><p>Answered: ${state.quizStats.answered} · Correct: ${state.quizStats.correct} · Streak: ${state.quizStats.streak}</p>${state.quizPicked?`<button class="btn pink" onclick="nextQuiz()">Next Question →</button>`:''}</section>`}
-window.pickQuiz=id=>{if(state.quizPicked||!state.quizQ)return;state.quizPicked=id;const ok=id===state.quizQ.target.id;state.quizStats.answered++;if(ok){state.quizStats.correct++;state.quizStats.streak++;state.mastered.add(state.quizQ.target.id);saveSet()}else state.quizStats.streak=0;renderNav();renderQuiz()};window.nextQuiz=()=>{buildQuiz();renderQuiz()};
-function render(){if(state.tab==='browse')renderBrowse();else if(state.tab==='kana')renderKana();else if(state.tab==='shadow')renderShadow();else if(state.tab==='dictation')renderDictation();else if(state.tab==='quiz')renderQuiz()}
-window.speak=speak;
-renderNav();render();
+
+const VOCAB_ITEMS = [
+  // Chapter 01 · People & Identity
+  { id: 'vocab_01_01', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '私', reading: 'わたし', romaji: 'watashi', english: 'I / Me', hinglish: 'Main (polite aur safe pronoun, har jagah chalta hai).', exampleJp: '私は学生です。', exampleEn: 'I am a student.' },
+  { id: 'vocab_01_02', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '先生', reading: 'せんせい', romaji: 'sensei', english: 'Teacher / Doctor', hinglish: 'Teacher, mentor ya doctor ke liye respect word.', exampleJp: '山田先生は優しいです。', exampleEn: 'Teacher Yamada is kind.' },
+  { id: 'vocab_01_03', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '学生', reading: 'がくせい', romaji: 'gakusei', english: 'Student', hinglish: 'Vidyarthi / College ya school student.', exampleJp: '私は大学の学生です。', exampleEn: 'I am a university student.' },
+  { id: 'vocab_01_04', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '友達', reading: 'ともだち', romaji: 'tomodachi', english: 'Friend', hinglish: 'Dost / Friend.', exampleJp: '日本の友達がいます。', exampleEn: 'I have a Japanese friend.' },
+  { id: 'vocab_01_05', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '家族', reading: 'かぞく', romaji: 'kazoku', english: 'Family', hinglish: 'Parivaar / Family.', exampleJp: '家族は四人です。', exampleEn: 'There are four people in my family.' },
+  { id: 'vocab_01_06', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '会社員', reading: 'かいしゃいん', romaji: 'kaishain', english: 'Company employee', hinglish: 'Office ya company me kaam karne wala employee.', exampleJp: '父は会社員です。', exampleEn: 'My father is a company employee.' },
+  { id: 'vocab_01_07', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '名前', reading: 'なまえ', romaji: 'namae', english: 'Name', hinglish: 'Naam (polite: "Onamae wa?" = Aapka naam kya hai?).', exampleJp: 'お名前は何ですか。', exampleEn: 'What is your name?' },
+  { id: 'vocab_01_08', chapter: '01', theme: 'People & Identity', level: 'Level 1', japanese: '日本人', reading: 'にほんじん', romaji: 'nihonjin', english: 'Japanese person', hinglish: 'Japani vyakti (Country + じん = nationality).', exampleJp: 'あの人は日本人です。', exampleEn: 'That person is Japanese.' },
+
+  // Chapter 02 · Time & Days
+  { id: 'vocab_02_01', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '今日', reading: 'きょう', romaji: 'kyō', english: 'Today', hinglish: 'Aaj.', exampleJp: '今日はいい天気ですね。', exampleEn: 'It is nice weather today.' },
+  { id: 'vocab_02_02', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '明日', reading: 'あした', romaji: 'ashita', english: 'Tomorrow', hinglish: 'Aane wala kal.', exampleJp: '明日テストがあります。', exampleEn: 'There is a test tomorrow.' },
+  { id: 'vocab_02_03', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '昨日', reading: 'きのう', romaji: 'kinō', english: 'Yesterday', hinglish: 'Beeta hua kal.', exampleJp: '昨日映画を見ました。', exampleEn: 'I watched a movie yesterday.' },
+  { id: 'vocab_02_04', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '毎日', reading: 'まいにち', romaji: 'mainichi', english: 'Every day', hinglish: 'Roz / Har din.', exampleJp: '毎日日本語を勉強します。', exampleEn: 'I study Japanese every day.' },
+  { id: 'vocab_02_05', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '今', reading: 'いま', romaji: 'ima', english: 'Now', hinglish: 'Abhi ("Ima nan-ji desu ka?" = Abhi kitne baje hain?).', exampleJp: '今、何時ですか。', exampleEn: 'What time is it now?' },
+  { id: 'vocab_02_06', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '朝', reading: 'あさ', romaji: 'asa', english: 'Morning', hinglish: 'Subah.', exampleJp: '朝六時に起きます。', exampleEn: 'I wake up at 6 AM.' },
+  { id: 'vocab_02_07', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '夜', reading: 'よる', romaji: 'yoru', english: 'Night', hinglish: 'Raat.', exampleJp: '夜十一時に寝ます。', exampleEn: 'I go to sleep at 11 PM.' },
+  { id: 'vocab_02_08', chapter: '02', theme: 'Time & Days', level: 'Level 1', japanese: '週末', reading: 'しゅうまつ', romaji: 'shūmatsu', english: 'Weekend', hinglish: 'Saturday-Sunday / Weekend.', exampleJp: '週末に買い物に行きます。', exampleEn: 'I will go shopping on the weekend.' },
+
+  // Chapter 03 · Food & Drink
+  { id: 'vocab_03_01', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '水', reading: 'みず', romaji: 'mizu', english: 'Water', hinglish: 'Thanda paani (garam paani ko "oyu" bolte hain).', exampleJp: '水をください。', exampleEn: 'Please give me water.' },
+  { id: 'vocab_03_02', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'お茶', reading: 'おちゃ', romaji: 'ocha', english: 'Tea (Green tea)', hinglish: 'Japanese chai / Green tea.', exampleJp: '温かいお茶を飲みます。', exampleEn: 'I drink hot tea.' },
+  { id: 'vocab_03_03', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'ご飯', reading: 'ごはん', romaji: 'gohan', english: 'Rice / Meal', hinglish: 'Paka hua chawal ya poora bhojan (meal).', exampleJp: '朝ご飯を食べましたか。', exampleEn: 'Did you eat breakfast?' },
+  { id: 'vocab_03_04', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '野菜', reading: 'やさい', romaji: 'yasai', english: 'Vegetables', hinglish: 'Sabziyan (vegetarian logon ke liye super useful word).', exampleJp: '野菜が好きです。', exampleEn: 'I like vegetables.' },
+  { id: 'vocab_03_05', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '果物', reading: 'くだもの', romaji: 'kudamono', english: 'Fruit', hinglish: 'Phal / Fruits.', exampleJp: '毎日果物を食べます。', exampleEn: 'I eat fruit every day.' },
+  { id: 'vocab_03_06', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '肉', reading: 'にく', romaji: 'niku', english: 'Meat', hinglish: 'Meat ("Niku o tabemasen" = Main meat nahi khaata).', exampleJp: '私は肉を食べません。', exampleEn: 'I do not eat meat.' },
+  { id: 'vocab_03_07', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: '魚', reading: 'さかな', romaji: 'sakana', english: 'Fish', hinglish: 'Machhli / Fish.', exampleJp: '日本の魚はおいしいです。', exampleEn: 'Japanese fish is delicious.' },
+  { id: 'vocab_03_08', chapter: '03', theme: 'Food & Drink', level: 'Level 1', japanese: 'コーヒー', reading: 'こーひー', romaji: 'kōhī', english: 'Coffee', hinglish: 'Coffee (Katakana loanword — long vowel ka dhyan rakhein).', exampleJp: '毎朝コーヒーを飲みます。', exampleEn: 'I drink coffee every morning.' },
+
+  // Chapter 04 · Places & Travel
+  { id: 'vocab_04_01', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '駅', reading: 'えき', romaji: 'eki', english: 'Train station', hinglish: 'Railway / Metro station.', exampleJp: '駅まで歩いて十分です。', exampleEn: 'It is a 10-minute walk to the station.' },
+  { id: 'vocab_04_02', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '電車', reading: 'でんしゃ', romaji: 'densha', english: 'Train', hinglish: 'Electric train / Metro.', exampleJp: '電車で会社へ行きます。', exampleEn: 'I go to the office by train.' },
+  { id: 'vocab_04_03', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '学校', reading: 'がっこう', romaji: 'gakkō', english: 'School', hinglish: 'School / Vidyalaya.', exampleJp: '学校は九時に始まります。', exampleEn: 'School starts at 9 o-clock.' },
+  { id: 'vocab_04_04', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '病院', reading: 'びょういん', romaji: 'byōin', english: 'Hospital / Clinic', hinglish: 'Aspataal / Clinic.', exampleJp: '昨日病院へ行きました。', exampleEn: 'I went to the hospital yesterday.' },
+  { id: 'vocab_04_05', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '図書館', reading: 'としょかん', romaji: 'toshokan', english: 'Library', hinglish: 'Library (padhai karne ki shaant jagah).', exampleJp: '図書館で本を借ります。', exampleEn: 'I borrow books at the library.' },
+  { id: 'vocab_04_06', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '空港', reading: 'くうこう', romaji: 'kūkō', english: 'Airport', hinglish: 'Hawai adda / Airport (jaise Narita ya Haneda).', exampleJp: 'バスで空港へ行きます。', exampleEn: 'I go to the airport by bus.' },
+  { id: 'vocab_04_07', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: 'コンビニ', reading: 'こんびに', romaji: 'konbini', english: 'Convenience store', hinglish: '24/7 store (7-Eleven, FamilyMart, Lawson).', exampleJp: 'コンビニでお弁当を買います。', exampleEn: 'I buy a bento at the convenience store.' },
+  { id: 'vocab_04_08', chapter: '04', theme: 'Places & Travel', level: 'Level 2', japanese: '切符', reading: 'きっぷ', romaji: 'kippu', english: 'Ticket', hinglish: 'Train ya event ka ticket.', exampleJp: '駅で切符を買いました。', exampleEn: 'I bought a ticket at the station.' },
+
+  // Chapter 05 · Daily Verbs
+  { id: 'vocab_05_01', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '行きます', reading: 'いきます', romaji: 'ikimasu', english: 'To go', hinglish: 'Jaana (place + へ/に + 行きます).', exampleJp: '来年日本へ行きます。', exampleEn: 'I will go to Japan next year.' },
+  { id: 'vocab_05_02', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '食べます', reading: 'たべます', romaji: 'tabemasu', english: 'To eat', hinglish: 'Khaana (food + を + 食べます).', exampleJp: '昼ご飯を食べます。', exampleEn: 'I eat lunch.' },
+  { id: 'vocab_05_03', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '飲みます', reading: 'のみます', romaji: 'nomimasu', english: 'To drink', hinglish: 'Peena (paani, chai, ya dawai lene ke liye bhi!).', exampleJp: '薬を飲みました。', exampleEn: 'I took medicine.' },
+  { id: 'vocab_05_04', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '見ます', reading: 'みます', romaji: 'mimasu', english: 'To see / watch', hinglish: 'Dekhna (TV, anime, ya menu dekhna).', exampleJp: 'アニメをよく見ます。', exampleEn: 'I often watch anime.' },
+  { id: 'vocab_05_05', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '聞きます', reading: 'ききます', romaji: 'kikimasu', english: 'To listen / ask', hinglish: 'Sunna (music/audio) ya sawaal poochna.', exampleJp: '毎日音楽を聞きます。', exampleEn: 'I listen to music every day.' },
+  { id: 'vocab_05_06', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '書きます', reading: 'かきます', romaji: 'kakimasu', english: 'To write', hinglish: 'Likhna (kanji, notes, ya email likhna).', exampleJp: 'ノートに漢字を書きます。', exampleEn: 'I write kanji in my notebook.' },
+  { id: 'vocab_05_07', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '買います', reading: 'かいます', romaji: 'kaimasu', english: 'To buy', hinglish: 'Khareedna.', exampleJp: '新しい本を買いました。', exampleEn: 'I bought a new book.' },
+  { id: 'vocab_05_08', chapter: '05', theme: 'Daily Verbs', level: 'Level 2', japanese: '勉強します', reading: 'べんきょうします', romaji: 'benkyō shimasu', english: 'To study', hinglish: 'Padhai karna.', exampleJp: '毎晩日本語を勉強します。', exampleEn: 'I study Japanese every night.' },
+
+  // Chapter 06 · Adjectives
+  { id: 'vocab_06_01', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '大きい', reading: 'おおきい', romaji: 'ōkii', english: 'Big / Large', hinglish: 'Bada (i-adjective: "ōkii ie" = bada ghar).', exampleJp: '東京は大きい町です。', exampleEn: 'Tokyo is a big city.' },
+  { id: 'vocab_06_02', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '小さい', reading: 'ちいさい', romaji: 'chiisai', english: 'Small / Little', hinglish: 'Chhota (i-adjective).', exampleJp: 'この部屋は少し小さいです。', exampleEn: 'This room is a little small.' },
+  { id: 'vocab_06_03', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '新しい', reading: 'あたらしい', romaji: 'atarashii', english: 'New', hinglish: 'Naya (i-adjective).', exampleJp: '新しいスマホを買いました。', exampleEn: 'I bought a new smartphone.' },
+  { id: 'vocab_06_04', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: 'おいしい', reading: 'おいしい', romaji: 'oishii', english: 'Delicious / Tasty', hinglish: 'Swaadisht / Bahut tasty khana.', exampleJp: 'このラーメンはおいしいです！', exampleEn: 'This ramen is delicious!' },
+  { id: 'vocab_06_05', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '忙しい', reading: 'いそがしい', romaji: 'isogashii', english: 'Busy', hinglish: 'Vyast / Bahut busy hona.', exampleJp: '今週はとても忙しいです。', exampleEn: 'This week is very busy.' },
+  { id: 'vocab_06_06', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '静か', reading: 'しずか', romaji: 'shizuka', english: 'Quiet / Peaceful', hinglish: "Shaant (na-adjective: 'shizuka na machi').", exampleJp: '図書館は静かです。', exampleEn: 'The library is quiet.' },
+  { id: 'vocab_06_07', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '便利', reading: 'べんり', romaji: 'benri', english: 'Convenient / Handy', hinglish: 'Suvidhajanak / Convenient (na-adjective).', exampleJp: '日本の電車は便利です。', exampleEn: 'Japanese trains are convenient.' },
+  { id: 'vocab_06_08', chapter: '06', theme: 'Adjectives', level: 'Level 2', japanese: '元気', reading: 'げんき', romaji: 'genki', english: 'Healthy / Energetic', hinglish: "Fit aur energetic ('Ogenki desu ka?' = Aap kaise hain?).", exampleJp: 'はい、元気です！', exampleEn: 'Yes, I am doing great!' }
+];
+
+const SHADOWING_SCRIPTS = [
+  {
+    id: 'intro', title: 'Self-Introduction', jpTitle: '自己紹介', level: 'Level 3 · Script 01',
+    situation: 'Introducing yourself naturally in class, a meetup, or an interview in Japan.',
+    lines: [
+      { id: 'shadow_intro_1', speaker: 'You', japanese: 'はじめまして。/ わたしは / アールヤンです。', reading: 'はじめまして。 / わたしは / あーるやんです。', romaji: 'Hajimemashite. / Watashi wa / Aaryan desu.', english: 'Nice to meet you. I am Aaryan.', hinglish: 'Namaste, pehli baar milkar khushi hui. Main Aaryan hoon.' },
+      { id: 'shadow_intro_2', speaker: 'You', japanese: 'インドの / デリーから / 来ました。', reading: 'いんどの / でりーから / きました。', romaji: 'Indo no / Derī kara / kimashita.', english: 'I came from Delhi, India.', hinglish: 'Main India ke Delhi se aaya hoon.' },
+      { id: 'shadow_intro_3', speaker: 'You', japanese: '仕事は / エンジニアです。/ 今、日本語を / 勉強しています。', reading: 'しごとは / えんじにあです。 / いま、にほんごを / べんきょうしています。', romaji: 'Shigoto wa / enjinia desu. / Ima, nihongo o / benkyō shite imasu.', english: 'I am an engineer. Right now, I am studying Japanese.', hinglish: 'Mera kaam engineer ka hai. Abhi main Japanese seekh raha hoon.' },
+      { id: 'shadow_intro_4', speaker: 'You', japanese: '日本の / 映画と / 料理が / 好きです。', reading: 'にほんの / えいがと / りょうりが / すきです。', romaji: 'Nihon no / eiga to / ryōri ga / suki desu.', english: 'I like Japanese movies and food.', hinglish: 'Mujhe Japanese movies aur khana pasand hai.' },
+      { id: 'shadow_intro_5', speaker: 'You', japanese: 'どうぞ / よろしく / お願いします。', reading: 'どうぞ / よろしく / おねがいします。', romaji: 'Dōzo / yoroshiku / onegaishimasu.', english: 'Please treat me kindly!', hinglish: 'Aapse milkar bahut accha laga, aage bhi saath banaye rakhiyega!' }
+    ]
+  },
+  {
+    id: 'konbini', title: 'Konbini Checkout', jpTitle: 'コンビニのレジ', level: 'Level 3 · Script 02',
+    situation: 'Surviving rapid-fire questions at a 7-Eleven or FamilyMart counter.',
+    lines: [
+      { id: 'shadow_konbini_1', speaker: 'Staff', japanese: 'いらっしゃいませ！/ お弁当は / 温めますか。', reading: 'いらっしゃいませ！ / おべんとうは / あたためますか。', romaji: 'Irasshaimase! / Obentō wa / atatamemasu ka?', english: 'Welcome! Would you like your bento heated up?', hinglish: 'Welcome! Kya aapka bento box garam kar doon?' },
+      { id: 'shadow_konbini_2', speaker: 'You', japanese: 'はい、/ お願いします。', reading: 'はい、 / おねがいします。', romaji: 'Hai, / onegaishimasu.', english: 'Yes, please.', hinglish: 'Haan, please kar dijiye.' },
+      { id: 'shadow_konbini_3', speaker: 'Staff', japanese: 'レジ袋は / ご利用ですか。', reading: 'れじぶくろは / ごりようですか。', romaji: 'Rejibukuro wa / go-riyō desu ka?', english: 'Do you need a plastic shopping bag?', hinglish: 'Kya aapko shopping bag (thaili) chahiye?' },
+      { id: 'shadow_konbini_4', speaker: 'You', japanese: 'いいえ、/ だいじょうぶです。/ スイカで / 払います。', reading: 'いいえ、 / だいじょうぶです。 / すいかで / はらいます。', romaji: "Iie, / daijōbu desu. / Suika de / haraimasu.", english: "No, I'm fine. I'll pay with Suica.", hinglish: 'Nahi, bina bag ke chalega. Main Suica card se pay karunga.' },
+      { id: 'shadow_konbini_5', speaker: 'Staff', japanese: '六百五十円に / なります。/ ありがとうございました。', reading: 'ろっぴゃくごじゅうえんに / なります。 / ありがとうございました。', romaji: 'Roppyaku gojū-en ni / narimasu. / Arigatō gozaimashita.', english: 'That comes to 650 yen. Thank you very much!', hinglish: 'Total 650 yen hua. Bahut shukriya!' }
+    ]
+  },
+  {
+    id: 'restaurant', title: 'Restaurant Ordering', jpTitle: 'レストランで注文', level: 'Level 3 · Script 03',
+    situation: 'Ordering food politely and confirming vegetarian preferences.',
+    lines: [
+      { id: 'shadow_rest_1', speaker: 'You', japanese: 'すみません！/ メニューを / 見てもいいですか。', reading: 'すみません！ / めにゅーを / みてもいいですか。', romaji: 'Sumimasen! / Menyū o / mite mo ii desu ka?', english: 'Excuse me! May I see the menu?', hinglish: 'Excuse me! Kya main menu dekh sakta hoon?' },
+      { id: 'shadow_rest_2', speaker: 'You', japanese: 'わたしは / 肉を / 食べません。/ 野菜カレーは / ありますか。', reading: 'わたしは / にくを / たべません。 / やさいかれーは / ありますか。', romaji: 'Watashi wa / niku o / tabemasen. / Yasai karē wa / arimasu ka?', english: "I don't eat meat. Do you have vegetable curry?", hinglish: 'Main meat nahi khaata. Kya vegetable curry milegi?' },
+      { id: 'shadow_rest_3', speaker: 'Staff', japanese: 'はい、/ 野菜カレーが / ありますよ。', reading: 'はい、 / やさいかれーが / ありますよ。', romaji: 'Hai, / yasai karē ga / arimasu yo.', english: 'Yes, we have vegetable curry!', hinglish: 'Ji haan, vegetable curry available hai!' },
+      { id: 'shadow_rest_4', speaker: 'You', japanese: 'じゃあ、/ 野菜カレーと / 冷たいお茶を / 一つずつ / お願いします。', reading: 'じゃあ、 / やさいかれーと / つめたいおちゃを / ひとつずつ / おねがいします。', romaji: 'Jā, / yasai karē to / tsumetai ocha o / hitotsu zutsu / onegaishimasu.', english: 'Then one vegetable curry and one cold tea, please.', hinglish: 'Toh ek vegetable curry aur ek thandi chai dijiye please.' },
+      { id: 'shadow_rest_5', speaker: 'You', japanese: 'すみません、/ お会計を / お願いします。', reading: 'すみません、 / おかいけいを / おねがいします。', romaji: 'Sumimasen, / okaikei o / onegaishimasu.', english: 'Excuse me, the bill please.', hinglish: 'Excuse me, bill kar dijiye please.' }
+    ]
+  },
+  {
+    id: 'train', title: 'Train Directions', jpTitle: '駅で道を聞く', level: 'Level 3 · Script 04',
+    situation: 'Asking station staff which platform and line to take.',
+    lines: [
+      { id: 'shadow_train_1', speaker: 'You', japanese: 'すみません。/ 新宿へ / 行きたいんですが。', reading: 'すみません。 / しんじゅくへ / いきたいんですが。', romaji: 'Sumimasen. / Shinjuku e / ikitain desu ga.', english: 'Excuse me. I want to go to Shinjuku...', hinglish: 'Excuse me. Mujhe Shinjuku jaana hai...' },
+      { id: 'shadow_train_2', speaker: 'You', japanese: 'どの電車に / 乗ればいいですか。', reading: 'どのでんしゃに / のればいいですか。', romaji: 'Dono densha ni / noreba ii desu ka?', english: 'Which train should I take?', hinglish: 'Mujhe kaun si train pakadni chahiye?' },
+      { id: 'shadow_train_3', speaker: 'Staff', japanese: '三番線の / 山手線に / 乗ってください。', reading: 'さんばんせんの / やまのてせんに / のってください。', romaji: 'San-bansen no / Yamanote-sen ni / notte kudasai.', english: 'Please take the Yamanote Line on Platform 3.', hinglish: 'Platform number 3 se Yamanote Line pakad lijiye.' },
+      { id: 'shadow_train_4', speaker: 'You', japanese: 'どのくらい / かかりますか。', reading: 'どのくらい / かかりますか。', romaji: 'Dono kurai / kakarimasu ka?', english: 'About how long does it take?', hinglish: 'Lagbhag kitna time lagega?' },
+      { id: 'shadow_train_5', speaker: 'Staff', japanese: '十五分くらいです。/ 乗り換えは / ありません。', reading: 'じゅうごふんくらいです。 / のりかえは / ありません。', romaji: 'Jūgo-fun kurai desu. / Norikae wa / arimasen.', english: 'About 15 minutes. No transfers.', hinglish: 'Karib 15 minute lagenge. Train change nahi karni padegi.' }
+    ]
+  },
+  {
+    id: 'weekend', title: 'Weekend Plans', jpTitle: '週末の予定', level: 'Level 3 · Script 05',
+    situation: 'Chatting with a Japanese friend about Saturday plans.',
+    lines: [
+      { id: 'shadow_wknd_1', speaker: 'Friend', japanese: '今度の / 土曜日、/ 何か / 予定が / ありますか。', reading: 'こんどの / どようび、 / なにか / よていが / ありますか。', romaji: 'Kondo no / doyōbi, / nanika / yotei ga / arimasu ka?', english: 'Do you have any plans this Saturday?', hinglish: 'Is aane wale Saturday ko koi plan hai kya?' },
+      { id: 'shadow_wknd_2', speaker: 'You', japanese: 'いいえ、/ 特に / ありませんよ。', reading: 'いいえ、 / とくに / ありませんよ。', romaji: 'Iie, / toku ni / arimasen yo.', english: 'No, nothing in particular.', hinglish: 'Nahi, kuch khaas plan nahi hai.' },
+      { id: 'shadow_wknd_3', speaker: 'Friend', japanese: 'じゃあ、/ 一緒に / 京都へ / 行きませんか。', reading: 'じゃあ、 / いっしょに / きょうとへ / いきませんか。', romaji: "Jā, / issho ni / Kyōto e / ikimasen ka?", english: "Then, won't you go to Kyoto together?", hinglish: 'Toh kya saath me Kyoto chalein?' },
+      { id: 'shadow_wknd_4', speaker: 'You', japanese: 'いいですね！/ ぜひ / 行きましょう。', reading: 'いいですね！ / ぜひ / いきましょう。', romaji: "Ii desu ne! / Zehi / ikimashō.", english: "Sounds great! Let's definitely go.", hinglish: 'Bahut badhiya idea hai! Zaroor chalte hain.' },
+      { id: 'shadow_wknd_5', speaker: 'You', japanese: '朝九時に / 駅で / 会いましょう。', reading: 'あさくじに / えきで / あいましょう。', romaji: "Asa ku-ji ni / eki de / aimashō.", english: "Let's meet at the station at 9 AM.", hinglish: 'Subah 9 baje station par milte hain.' }
+    ]
+  },
+  {
+    id: 'clinic', title: 'Clinic Visit', jpTitle: '病院で', level: 'Level 3 · Script 06',
+    situation: 'Explaining simple symptoms to a doctor in Japan.',
+    lines: [
+      { id: 'shadow_clinic_1', speaker: 'Doctor', japanese: '今日は / どう / しましたか。', reading: 'きょうは / どう / しましたか。', romaji: 'Kyō wa / dō / shimashita ka?', english: 'What seems to be the matter today?', hinglish: 'Aaj kya takleef hai / kya hua?' },
+      { id: 'shadow_clinic_2', speaker: 'You', japanese: '昨日から / のどが / 痛くて、/ 少し / 熱があります。', reading: 'きのうから / のどが / いたくて、 / すこし / ねつがあります。', romaji: 'Kinō kara / nodo ga / itakute, / sukoshi / netsu ga arimasu.', english: 'My throat has hurt since yesterday, and I have a slight fever.', hinglish: 'Kal se gala dukh raha hai aur thoda bukhaar bhi hai.' },
+      { id: 'shadow_clinic_3', speaker: 'Doctor', japanese: 'わかりました。/ 風邪ですね。/ 薬を / 出しますよ。', reading: 'わかりました。 / かぜですね。 / くすりを / だしますよ。', romaji: "Wakarimashita. / Kaze desu ne. / Kusuri o / dashimasu yo.", english: "I see. It's a cold. I will prescribe medicine.", hinglish: 'Samajh gaya. Sardi-zukham (cold) hai. Main dawai likh deta hoon.' },
+      { id: 'shadow_clinic_4', speaker: 'Doctor', japanese: 'ご飯のあとで / 一日三回 / 飲んでください。', reading: 'ごはんのあとで / いちにちさんかい / のんでください。', romaji: 'Gohan no ato de / ichi-nichi san-kai / nonde kudasai.', english: 'Please take it three times a day after meals.', hinglish: 'Khaane ke baad din me teen baar le lijiyega.' },
+      { id: 'shadow_clinic_5', speaker: 'You', japanese: 'わかりました。/ ありがとう / ございました。', reading: 'わかりました。 / ありがとう / ございました。', romaji: 'Wakarimashita. / Arigatō / gozaimashita.', english: 'Understood. Thank you very much.', hinglish: 'Ji samajh gaya. Bahut shukriya doctor.' }
+    ]
+  }
+];
+
+const ALL_ITEMS = [...GREETINGS, ...VOCAB_ITEMS];
+
+const AudioEngine = (() => {
+  const mp3Cache = new Map();
+  let activeEl = null;
+  let loopTimer = null;
+  let session = 0;
+  let cachedVoice = null;
+
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const ja = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+    if (!ja.length) return cachedVoice;
+    const pref = ['Google 日本語', 'Nanami', 'Kyoko', 'O-Ren', 'Haruka'];
+    for (const p of pref) {
+      const f = ja.find(v => v.name.includes(p));
+      if (f) { cachedVoice = f; return f; }
+    }
+    cachedVoice = ja[0];
+    return cachedVoice;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+    pickVoice();
+  }
+
+  async function hasMp3(itemId) {
+    if (!itemId || !/^https?:$/.test(location.protocol)) return false;
+    if (mp3Cache.has(itemId)) return mp3Cache.get(itemId);
+    try {
+      const res = await fetch(`./audio/${encodeURIComponent(itemId)}.mp3`, { method: 'HEAD' });
+      const ct = res.headers.get('content-type') || '';
+      const ok = res.ok && (ct.includes('audio') || ct.includes('mpeg') || ct.includes('octet-stream'));
+      mp3Cache.set(itemId, ok);
+      return ok;
+    } catch {
+      mp3Cache.set(itemId, false);
+      return false;
+    }
+  }
+
+  function stop() {
+    session += 1;
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+    if (activeEl) {
+      activeEl.pause();
+      activeEl.currentTime = 0;
+      activeEl.onended = null;
+      activeEl.onerror = null;
+      activeEl = null;
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function playOnce(itemId, text, rate, useMp3, mySession) {
+    return new Promise((resolve) => {
+      if (mySession !== session) return resolve('cancelled');
+      const speakTTS = () => {
+        if (mySession !== session) return resolve('cancelled');
+        if (!('speechSynthesis' in window)) return resolve('unsupported');
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((text || '').replace(/\s*\/\s*/g, '、'));
+        u.lang = 'ja-JP';
+        u.rate = rate;
+        const v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = () => resolve('done');
+        u.onerror = () => resolve('error');
+        window.speechSynthesis.speak(u);
+      };
+
+      if (useMp3 && itemId) {
+        const audio = new Audio(`./audio/${encodeURIComponent(itemId)}.mp3`);
+        audio.playbackRate = rate;
+        activeEl = audio;
+        audio.onended = () => { if (activeEl === audio) activeEl = null; resolve('done'); };
+        audio.onerror = () => { mp3Cache.set(itemId, false); activeEl = null; speakTTS(); };
+        audio.play().catch(() => { activeEl = null; speakTTS(); });
+      } else {
+        speakTTS();
+      }
+    });
+  }
+
+  async function play({ itemId, text, rate = 1.0, loop = false, onStart, onEnd }) {
+    stop();
+    const mySession = session;
+    onStart && onStart();
+    const useMp3 = await hasMp3(itemId);
+    if (mySession !== session) return;
+
+    const cycle = async () => {
+      const status = await playOnce(itemId, text, rate, useMp3, mySession);
+      if (mySession !== session) return;
+      if (loop && status === 'done') {
+        loopTimer = setTimeout(() => { if (mySession === session) cycle(); }, 750);
+      } else {
+        onEnd && onEnd();
+      }
+    };
+    cycle();
+  }
+
+  async function playSequence({ lines, rate = 1.0, onLine, onComplete }) {
+    stop();
+    const mySession = session;
+    for (let i = 0; i < lines.length; i++) {
+      if (mySession !== session) return;
+      const line = lines[i];
+      onLine && onLine(line.id);
+      const useMp3 = await hasMp3(line.id);
+      if (mySession !== session) return;
+      await playOnce(line.id, line.reading || line.japanese, rate, useMp3, mySession);
+      if (mySession !== session) return;
+      await new Promise(r => { loopTimer = setTimeout(r, 650); });
+    }
+    if (mySession === session) onComplete && onComplete();
+  }
+
+  return { play, playSequence, stop };
+})();
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function loadJSON(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function checkDictationAnswer(input, item) {
+  const clean = s => (s || '').toLowerCase().trim().replace(/[。、！？!?.,\-'"’‘・（）()\s〜~]/g, '');
+  const collapse = s => s.replace(/ā|aa/g, 'a').replace(/ī|ii/g, 'i').replace(/ū|uu/g, 'u').replace(/ē|ei/g, 'e').replace(/ō|ou|oo/g, 'o');
+  const a = clean(input);
+  if (!a) return false;
+  return [item.japanese, item.reading, item.romaji].filter(Boolean).some(t => {
+    const b = clean(t);
+    return a === b || collapse(a) === collapse(b);
+  });
+}
+
+function parseURLParams() {
+  const p = new URLSearchParams(location.search);
+  const tab = (p.get('tab') || '').toLowerCase();
+  const chapter = p.get('chapter') || 'all';
+  const script = p.get('script') || '';
+  if (tab === 'greetings') return { tab: 'browse', category: 'greetings', chapter: 'all', script };
+  if (tab === 'vocab' || tab === 'vocabulary') return { tab: 'browse', category: 'vocab', chapter, script };
+  if (tab === 'kana' || tab === 'hiragana' || tab === 'katakana') {
+    return { tab: 'kana', category: 'all', chapter: 'all', script: tab === 'katakana' ? 'katakana' : (script || 'hiragana') };
+  }
+  if (tab === 'shadowing') return { tab: 'shadowing', category: 'all', chapter: 'all', script: script || 'intro' };
+  if (tab === 'dictation') return { tab: 'dictation', category: 'all', chapter: chapter !== 'all' ? chapter : 'greetings', script };
+  if (tab === 'quiz') return { tab: 'quiz', category: 'all', chapter, script };
+  if (chapter !== 'all') return { tab: 'browse', category: 'vocab', chapter, script };
+  return { tab: 'browse', category: 'all', chapter: 'all', script: '' };
+}
+
+const initRoute = parseURLParams();
+const savedPrefs = loadJSON('takumi_n5_prefs_v1', { showRomaji: true, showHinglish: true });
+
+const State = {
+  tab: initRoute.tab,
+  category: initRoute.category,
+  chapter: initRoute.chapter,
+  query: '',
+  onlyMastered: false,
+  showRomaji: savedPrefs.showRomaji,
+  showHinglish: savedPrefs.showHinglish,
+  mastered: new Set(loadJSON('takumi_n5_mastered_v1', [])),
+  itemRates: {},
+  itemLoops: {},
+  playingId: null,
+  kanaScript: initRoute.script === 'katakana' ? 'katakana' : 'hiragana',
+  kanaRate: 1.0,
+  kanaSelected: KANA_DATA.rows[0].cells[0],
+  shadowId: SHADOWING_SCRIPTS.some(s => s.id === initRoute.script) ? initRoute.script : SHADOWING_SCRIPTS[0].id,
+  shadowRate: 1.0,
+  shadowFullPlaying: false,
+  shadowActiveLine: null,
+  shadowLoopLine: null,
+  shadowActiveChunk: null,
+  dictPool: initRoute.tab === 'dictation' ? initRoute.chapter : 'greetings',
+  dictQueue: [],
+  dictIndex: 0,
+  dictHint: true,
+  dictMobileTab: 'handwrite',
+  dictRate: 1.0,
+  dictLoop: false,
+  dictRevealed: false,
+  dictTypedValue: '',
+  dictTypeResult: null,
+  dictStats: { gotIt: 0, retry: 0 },
+  quizPool: initRoute.tab === 'quiz' ? initRoute.chapter : 'all',
+  quizRate: 1.0,
+  quizQ: null,
+  quizPicked: null,
+  quizStats: { answered: 0, correct: 0, streak: 0, best: Number(loadJSON('takumi_n5_best_v1', 0)) }
+};
+
+function syncURL() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const url = new URL(location.href);
+    url.searchParams.delete('tab');
+    url.searchParams.delete('chapter');
+    url.searchParams.delete('script');
+    if (State.tab === 'browse') {
+      if (State.category === 'greetings') url.searchParams.set('tab', 'greetings');
+      else if (State.category === 'vocab') {
+        url.searchParams.set('tab', 'vocab');
+        if (State.chapter !== 'all') url.searchParams.set('chapter', State.chapter);
+      }
+    } else if (State.tab === 'kana') {
+      url.searchParams.set('tab', 'kana');
+      url.searchParams.set('script', State.kanaScript);
+    } else if (State.tab === 'shadowing') {
+      url.searchParams.set('tab', 'shadowing');
+      url.searchParams.set('script', State.shadowId);
+    } else {
+      url.searchParams.set('tab', State.tab);
+    }
+    history.replaceState({}, '', url.toString());
+  } catch {}
+}
+
+function saveMastered() {
+  saveJSON('takumi_n5_mastered_v1', Array.from(State.mastered));
+  updateHeaderProgress();
+}
+
+function savePrefs() {
+  saveJSON('takumi_n5_prefs_v1', { showRomaji: State.showRomaji, showHinglish: State.showHinglish });
+}
+
+function updateHeaderProgress() {
+  const el = document.getElementById('header-progress-pill');
+  if (!el) return;
+  const count = State.mastered.size;
+  const total = ALL_ITEMS.length;
+  const pct = total ? Math.round((count / total) * 100) : 0;
+  el.innerHTML = `<span class="text-goldJp">★</span><span>${count}/${total} (${pct}%)</span>`;
+}
+
+const TABS = [
+  { id: 'browse', label: 'Listen & Browse', short: 'Browse', icon: '📖' },
+  { id: 'kana', label: 'Kana Chart', short: 'Kana', icon: 'あ' },
+  { id: 'shadowing', label: 'Shadowing', short: 'Shadow', icon: '🎙️' },
+  { id: 'dictation', label: 'Listen & Write', short: 'Write', icon: '✍️' },
+  { id: 'quiz', label: 'Listening Quiz', short: 'Quiz', icon: '🎯' }
+];
+
+function renderNav() {
+  const top = document.getElementById('top-nav');
+  const bottom = document.getElementById('bottom-nav');
+
+  top.innerHTML = TABS.map(t => {
+    const active = State.tab === t.id;
+    return `<button type="button" onclick="switchTab('${t.id}')" class="inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${active ? 'bg-indigoJp text-white shadow-sm' : 'text-indigoJp/80 hover:bg-washi hover:text-indigoJp'}">
+      <span>${t.icon}</span><span>${t.label}</span>
+    </button>`;
+  }).join('');
+
+  bottom.innerHTML = TABS.map(t => {
+    const active = State.tab === t.id;
+    return `<button type="button" onclick="switchTab('${t.id}')" class="flex flex-col items-center justify-center gap-0.5 rounded-lg py-1.5 text-[10px] font-semibold transition ${active ? 'bg-indigoJp/10 text-indigoJp' : 'text-muted'}">
+      <span class="text-sm leading-none">${t.icon}</span><span>${t.short}</span>
+    </button>`;
+  }).join('');
+}
+
+window.switchTab = function(nextTab) {
+  AudioEngine.stop();
+  State.playingId = null;
+  State.shadowFullPlaying = false;
+  State.shadowActiveLine = null;
+  State.shadowLoopLine = null;
+  State.shadowActiveChunk = null;
+  State.tab = nextTab;
+  syncURL();
+  renderNav();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function renderBrowseShell() {
+  const main = document.getElementById('app-main');
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative flex-1">
+            <input id="browse-search" type="text" value="${esc(State.query)}" placeholder="Search Japanese, Romaji, English, or Hinglish..."
+              class="w-full rounded-xl border border-borderSubtle bg-washi py-2.5 pl-4 pr-3 text-sm text-ink placeholder:text-muted focus:border-indigoJp focus:bg-white focus:outline-none" />
+          </div>
+          <div id="browse-toggles" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+        <div id="browse-filters" class="mt-4 space-y-3"></div>
+        <div id="browse-progress" class="mt-4 border-t border-borderSubtle/70 pt-3"></div>
+      </div>
+      <div id="browse-cards" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+    </section>
+  `;
+
+  document.getElementById('browse-search').addEventListener('input', (e) => {
+    State.query = e.target.value;
+    updateBrowseList();
+  });
+
+  updateBrowseControlsAndList();
+}
+
+function updateBrowseControlsAndList() {
+  const toggles = document.getElementById('browse-toggles');
+  if (!toggles) return;
+
+  toggles.innerHTML = `
+    <button type="button" onclick="togglePref('showRomaji')" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.showRomaji ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-washi text-muted'}">
+      ${State.showRomaji ? '👁 Romaji' : '🙈 Romaji'}
+    </button>
+    <button type="button" onclick="togglePref('showHinglish')" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.showHinglish ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}">
+      ${State.showHinglish ? '👁 Hinglish' : '🙈 Hinglish'}
+    </button>
+    <button type="button" onclick="toggleOnlyMastered()" class="rounded-lg border px-3 py-2 text-xs font-semibold transition ${State.onlyMastered ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-muted'}">
+      ★ Mastered
+    </button>
+  `;
+
+  const filters = document.getElementById('browse-filters');
+  const catBtns = [
+    { id: 'all', label: `All (${ALL_ITEMS.length})` },
+    { id: 'greetings', label: `Level 0 · Greetings (${GREETINGS.length})` },
+    { id: 'vocab', label: `Levels 1–2 · Vocab (${VOCAB_ITEMS.length})` }
+  ].map(c => `<button type="button" onclick="setBrowseCategory('${c.id}')" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${State.category === c.id ? 'bg-indigoJp text-white shadow-sm' : 'border border-borderSubtle bg-washi text-indigoJp hover:border-indigoJp/40'}">${c.label}</button>`).join('');
+
+  let chRow = '';
+  if (State.category === 'vocab') {
+    const chBtns = [{ id: 'all', label: 'All Chapters' }, ...VOCAB_CHAPTERS.map(c => ({ id: c.id, label: `Ch ${c.id}: ${c.title}` }))].map(ch =>
+      `<button type="button" onclick="setBrowseChapter('${ch.id}')" class="shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition ${State.chapter === ch.id ? 'border-sakura bg-sakura text-white' : 'border-borderSubtle bg-washi text-muted hover:text-indigoJp'}">${ch.label}</button>`
+    ).join('');
+    chRow = `<div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">${chBtns}</div>`;
+  }
+
+  filters.innerHTML = `<div class="flex flex-wrap gap-2">${catBtns}</div>${chRow}`;
+  updateBrowseList();
+}
+
+function updateBrowseList() {
+  const q = State.query.trim().toLowerCase();
+  const list = ALL_ITEMS.filter(item => {
+    if (State.category === 'greetings' && item.chapter !== '00') return false;
+    if (State.category === 'vocab' && item.chapter === '00') return false;
+    if (State.category === 'vocab' && State.chapter !== 'all' && item.chapter !== State.chapter) return false;
+    if (State.onlyMastered && !State.mastered.has(item.id)) return false;
+    if (!q) return true;
+    return [item.japanese, item.reading, item.romaji, item.english, item.hinglish, item.theme].some(f => (f || '').toLowerCase().includes(q));
+  });
+
+  const masteredCount = list.filter(i => State.mastered.has(i.id)).length;
+  const pct = list.length ? Math.round((masteredCount / list.length) * 100) : 0;
+
+  document.getElementById('browse-progress').innerHTML = `
+    <div class="mb-1.5 flex items-center justify-between text-xs">
+      <span class="font-medium text-indigoJp">Section Mastery Progress</span>
+      <span class="font-semibold text-goldJp">${masteredCount} / ${list.length} mastered (${pct}%)</span>
+    </div>
+    <div class="h-2 w-full overflow-hidden rounded-full bg-washi ring-1 ring-inset ring-borderSubtle">
+      <div class="h-full rounded-full bg-gradient-to-r from-indigoJp via-sakura to-goldJp transition-all duration-300" style="width:${pct}%"></div>
+    </div>
+  `;
+
+  const cards = document.getElementById('browse-cards');
+  if (!list.length) {
+    cards.innerHTML = `<div class="col-span-full rounded-2xl border border-borderSubtle bg-white p-10 text-center text-sm text-muted">No matching phrases found. Try clearing your search or Mastered filter.</div>`;
+    return;
+  }
+
+  cards.innerHTML = list.map(item => {
+    const isM = State.mastered.has(item.id);
+    const isPlaying = State.playingId === item.id;
+    const rate = State.itemRates[item.id] || 1.0;
+    const loop = !!State.itemLoops[item.id];
+    const hasKanji = item.japanese !== item.reading;
+
+    return `
+      <article class="flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-editorial transition hover:shadow-editorialHover sm:p-5 ${isM ? 'border-goldJp/50 bg-goldSoft/20' : 'border-borderSubtle'}">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-md bg-washi px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigoJp ring-1 ring-borderSubtle">${esc(item.level)}</span>
+              <span class="rounded-md bg-sakuraSoft px-2 py-0.5 text-[10px] font-semibold text-sakura">${esc(item.theme)}</span>
+            </div>
+            <button type="button" onclick="toggleMasteredItem('${item.id}')" class="rounded-lg px-2 py-1 text-base leading-none transition ${isM ? 'bg-goldSoft text-goldJp' : 'text-muted hover:bg-washi hover:text-goldJp'}" title="Bookmark / Mastered">
+              ${isM ? '★' : '☆'}
+            </button>
+          </div>
+          <div class="mt-3">
+            ${hasKanji ? `<p class="font-jp text-xs font-medium text-sakura">${esc(item.reading)}</p>` : ''}
+            <h3 class="font-jp text-2xl font-bold tracking-tight text-indigoJp">${esc(item.japanese)}</h3>
+            ${State.showRomaji ? `<p class="mt-0.5 text-sm font-medium text-muted">${esc(item.romaji)}</p>` : ''}
+          </div>
+          <div class="mt-3 space-y-2 border-t border-borderSubtle/60 pt-3">
+            <p class="text-sm font-semibold text-ink">${esc(item.english)}</p>
+            ${State.showHinglish ? `<p class="rounded-xl bg-washi px-3 py-2 text-xs leading-relaxed text-indigoJp/90 ring-1 ring-borderSubtle/70"><span class="font-semibold text-goldJp">✦</span> ${esc(item.hinglish)}</p>` : ''}
+            ${item.exampleJp ? `<div class="pt-1 text-xs text-muted"><p class="font-jp font-medium text-indigoJp">${esc(item.exampleJp)}</p><p>${esc(item.exampleEn)}</p></div>` : ''}
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-borderSubtle/60 pt-3">
+          <span class="font-mono text-[10px] text-muted">${esc(item.id)}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="playItem('${item.id}')" class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition ${isPlaying ? 'bg-sakura' : 'bg-indigoJp hover:bg-indigoJpDark'}">
+              ${isPlaying ? '■ Stop' : '▶ Play'}
+            </button>
+            <button type="button" onclick="toggleItemRate('${item.id}')" class="rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${rate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${rate === 0.7 ? '0.7x' : '1.0x'}
+            </button>
+            <button type="button" onclick="toggleItemLoop('${item.id}')" class="rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${loop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}" title="Repeat / Loop">
+              🔁
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+window.togglePref = (key) => { State[key] = !State[key]; savePrefs(); updateBrowseControlsAndList(); };
+window.toggleOnlyMastered = () => { State.onlyMastered = !State.onlyMastered; updateBrowseControlsAndList(); };
+window.setBrowseCategory = (cat) => { State.category = cat; if (cat !== 'vocab') State.chapter = 'all'; syncURL(); updateBrowseControlsAndList(); };
+window.setBrowseChapter = (ch) => { State.chapter = ch; syncURL(); updateBrowseControlsAndList(); };
+window.toggleMasteredItem = (id) => {
+  if (State.mastered.has(id)) State.mastered.delete(id); else State.mastered.add(id);
+  saveMastered();
+  updateBrowseList();
+};
+window.playItem = (id) => {
+  if (State.playingId === id) { AudioEngine.stop(); State.playingId = null; updateBrowseList(); return; }
+  const item = ALL_ITEMS.find(x => x.id === id);
+  if (!item) return;
+  AudioEngine.play({
+    itemId: item.id,
+    text: item.reading || item.japanese,
+    rate: State.itemRates[id] || 1.0,
+    loop: !!State.itemLoops[id],
+    onStart: () => { State.playingId = id; updateBrowseList(); },
+    onEnd: () => { if (State.playingId === id) { State.playingId = null; updateBrowseList(); } }
+  });
+};
+window.toggleItemRate = (id) => {
+  State.itemRates[id] = (State.itemRates[id] || 1.0) === 1.0 ? 0.7 : 1.0;
+  if (State.playingId === id) { State.playingId = null; window.playItem(id); } else updateBrowseList();
+};
+window.toggleItemLoop = (id) => {
+  State.itemLoops[id] = !State.itemLoops[id];
+  if (State.playingId === id) { State.playingId = null; window.playItem(id); } else updateBrowseList();
+};
+
+function renderKana() {
+  const main = document.getElementById('app-main');
+  const isH = State.kanaScript === 'hiragana';
+  const sel = State.kanaSelected;
+
+  const gridRows = KANA_DATA.rows.map(row => {
+    const cellsHtml = row.cells.map(c => {
+      if (!c) return `<div class="h-16 rounded-xl border border-dashed border-borderSubtle/50 bg-washi/40 sm:h-20"></div>`;
+      const isPlaying = State.playingId === c.id;
+      const isSel = sel && sel.id === c.id;
+      const prim = isH ? c.h : c.k;
+      const sec = isH ? c.k : c.h;
+      return `
+        <button type="button" onclick="tapKana('${c.id}')" class="relative flex h-16 flex-col items-center justify-center rounded-xl border transition active:scale-95 sm:h-20 ${isPlaying ? 'border-sakura bg-sakura text-white shadow-md' : isSel ? 'border-indigoJp bg-indigoJp/5 text-indigoJp ring-1 ring-indigoJp/30' : 'border-borderSubtle bg-washi/60 text-indigoJp hover:border-indigoJp/50 hover:bg-white'}">
+          <span class="absolute right-1.5 top-1 font-jp text-[10px] ${isPlaying ? 'text-white/80' : 'text-muted/70'}">${sec}</span>
+          <span class="font-jp text-2xl font-bold leading-none sm:text-3xl">${prim}</span>
+          <span class="mt-1 text-[11px] font-semibold ${isPlaying ? 'text-white' : 'text-muted'}">${c.r}</span>
+        </button>
+      `;
+    }).join('');
+    return `<div class="grid grid-cols-6 items-center gap-1.5 sm:gap-2"><div class="text-center text-xs font-bold text-muted">${row.rowLabel}</div>${cellsHtml}</div>`;
+  }).join('');
+
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Level 0 · Interactive Sound Chart</span>
+            <h2 class="text-lg font-bold text-indigoJp">${isH ? '46 Hiragana (ひらがな)' : '46 Katakana (カタカナ)'}</h2>
+            <p class="text-xs text-muted">Tap any tile for instant native Japanese audio + Hinglish pronunciation guide.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-borderSubtle bg-washi p-1">
+              <button type="button" onclick="setKanaScript('hiragana')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${isH ? 'bg-indigoJp text-white' : 'text-indigoJp'}">Hiragana あ</button>
+              <button type="button" onclick="setKanaScript('katakana')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${!isH ? 'bg-indigoJp text-white' : 'text-indigoJp'}">Katakana ア</button>
+            </div>
+            <button type="button" onclick="toggleKanaRate()" class="rounded-xl border px-3 py-2 text-xs font-semibold ${State.kanaRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${State.kanaRate === 0.7 ? '🐢 Slow 0.7x' : '⚡ Normal 1.0x'}
+            </button>
+          </div>
+        </div>
+        ${sel ? `
+        <div class="mt-4 flex flex-col gap-3 rounded-xl border border-indigoJp/15 bg-washi p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3.5">
+            <button type="button" onclick="tapKana('${sel.id}')" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-indigoJp font-jp text-3xl font-bold text-white shadow-sm hover:bg-sakura">${isH ? sel.h : sel.k}</button>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold text-indigoJp">${esc(sel.r)}</span>
+                <span class="rounded bg-white px-2 py-0.5 font-jp text-xs text-muted ring-1 ring-borderSubtle">${sel.h} / ${sel.k}</span>
+              </div>
+              <p class="mt-1 text-xs text-ink"><span class="font-bold text-goldJp">✦</span> ${esc(sel.tip)}</p>
+            </div>
+          </div>
+          <button type="button" onclick="tapKana('${sel.id}')" class="shrink-0 rounded-lg bg-sakura px-3.5 py-2 text-xs font-semibold text-white">🔊 Listen Again</button>
+        </div>` : ''}
+      </div>
+      <div class="rounded-2xl border border-borderSubtle bg-white p-3 shadow-editorial sm:p-5">
+        <div class="mb-2 grid grid-cols-6 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-muted sm:gap-2">
+          <div>Row</div>
+          ${KANA_DATA.vowels.map(v => `<div class="text-sakura">-${v}</div>`).join('')}
+        </div>
+        <div class="space-y-1.5 sm:space-y-2">${gridRows}</div>
+      </div>
+    </section>
+  `;
+}
+
+window.setKanaScript = (s) => { State.kanaScript = s; syncURL(); renderKana(); };
+window.toggleKanaRate = () => { State.kanaRate = State.kanaRate === 1.0 ? 0.7 : 1.0; renderKana(); };
+window.tapKana = (id) => {
+  let found = null;
+  for (const r of KANA_DATA.rows) { for (const c of r.cells) { if (c && c.id === id) found = c; } }
+  if (!found) return;
+  State.kanaSelected = found;
+  AudioEngine.play({
+    itemId: `${found.id}_${State.kanaScript === 'hiragana' ? 'h' : 'k'}`,
+    text: found.h,
+    rate: State.kanaRate,
+    onStart: () => { State.playingId = id; renderKana(); },
+    onEnd: () => { if (State.playingId === id) { State.playingId = null; renderKana(); } }
+  });
+};
+
+function renderShadowing() {
+  const main = document.getElementById('app-main');
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId) || SHADOWING_SCRIPTS[0];
+
+  const pills = SHADOWING_SCRIPTS.map((s, idx) => `
+    <button type="button" onclick="selectShadow('${s.id}')" class="shrink-0 rounded-xl border px-3.5 py-2 text-left transition ${s.id === script.id ? 'border-indigoJp bg-indigoJp text-white shadow-sm' : 'border-borderSubtle bg-white text-indigoJp'}">
+      <div class="text-[10px] font-semibold uppercase opacity-80">Script 0${idx + 1}</div>
+      <div class="text-xs font-bold">${esc(s.title)}</div>
+    </button>
+  `).join('');
+
+  const linesHtml = script.lines.map((line, i) => {
+    const jpC = line.japanese.split('/').map(s => s.trim());
+    const rmC = (line.romaji || '').split('/').map(s => s.trim());
+    const isActive = State.shadowActiveLine === line.id;
+    const isLoop = State.shadowLoopLine === line.id;
+
+    const chunksHtml = jpC.map((chunk, ci) => {
+      const cKey = `${line.id}_${ci}`;
+      const activeC = State.shadowActiveChunk === cKey;
+      return `
+        <button type="button" onclick="playShadowChunk('${line.id}', ${ci})" class="rounded-lg border px-2.5 py-1.5 text-left transition active:scale-95 ${activeC ? 'border-sakura bg-sakura text-white' : 'border-borderSubtle bg-washi/80 text-indigoJp hover:border-indigoJp hover:bg-white'}">
+          <span class="block font-jp text-base font-bold sm:text-lg">${esc(chunk)}</span>
+          ${State.showRomaji && rmC[ci] ? `<span class="block text-[11px] font-medium ${activeC ? 'text-white/90' : 'text-muted'}">${esc(rmC[ci])}</span>` : ''}
+        </button>
+        ${ci < jpC.length - 1 ? `<span class="mx-1 font-mono text-sm font-bold text-sakura/60">/</span>` : ''}
+      `;
+    }).join('');
+
+    return `
+      <div class="rounded-2xl border bg-white p-4 shadow-editorial transition sm:p-5 ${isActive ? 'border-sakura ring-2 ring-sakura/20' : 'border-borderSubtle'}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigoJp text-[11px] font-bold text-white">${i + 1}</span>
+            <span class="rounded-md px-2 py-0.5 text-[11px] font-semibold ${line.speaker === 'You' ? 'bg-goldSoft text-goldJp' : 'bg-washi text-indigoJp ring-1 ring-borderSubtle'}">${esc(line.speaker)}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="playShadowLine('${line.id}', false)" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white ${isActive && !isLoop && !State.shadowFullPlaying ? 'bg-sakura' : 'bg-indigoJp'}">🔊 Line</button>
+            <button type="button" onclick="playShadowLine('${line.id}', true)" class="rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${isLoop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-indigoJp'}">🔁 ${isLoop ? 'Looping' : 'Repeat'}</button>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-y-2">${chunksHtml}</div>
+        <div class="mt-3 space-y-1 border-t border-borderSubtle/60 pt-3">
+          <p class="text-sm font-medium text-ink">${esc(line.english)}</p>
+          ${State.showHinglish ? `<p class="text-xs text-muted"><span class="font-bold text-goldJp">✦</span> ${esc(line.hinglish)}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  main.innerHTML = `
+    <section class="space-y-5">
+      <div class="no-scrollbar flex gap-2 overflow-x-auto pb-1">${pills}</div>
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">${esc(script.level)}</span>
+            <h2 class="text-xl font-bold text-indigoJp">${esc(script.title)} <span class="font-jp text-base font-medium text-muted">· ${esc(script.jpTitle)}</span></h2>
+            <p class="mt-1 text-xs text-muted">${esc(script.situation)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="toggleFullShadow()" class="rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm sm:text-sm ${State.shadowFullPlaying ? 'bg-sakura' : 'bg-indigoJp hover:bg-indigoJpDark'}">
+              ${State.shadowFullPlaying ? '■ Stop Full Script' : '▶ Play Full Script'}
+            </button>
+            <button type="button" onclick="toggleShadowRate()" class="rounded-xl border px-3 py-2.5 text-xs font-semibold ${State.shadowRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">
+              ${State.shadowRate === 0.7 ? '🐢 0.7x Slow' : '⚡ 1.0x Normal'}
+            </button>
+          </div>
+        </div>
+        <p class="mt-3 rounded-lg bg-washi px-3 py-2 text-[11px] text-muted ring-1 ring-borderSubtle/70">
+          <strong class="text-indigoJp">Shadowing Tip:</strong> Tap any individual <strong class="text-sakura">breath-chunk</strong> between <code class="font-mono font-bold">/</code> to master pronunciation, or tap <strong>Repeat</strong> on a line to shadow out loud.
+        </p>
+      </div>
+      <div class="space-y-3">${linesHtml}</div>
+    </section>
+  `;
+}
+
+window.selectShadow = (id) => {
+  AudioEngine.stop();
+  State.shadowId = id;
+  State.shadowFullPlaying = false;
+  State.shadowActiveLine = null;
+  State.shadowLoopLine = null;
+  State.shadowActiveChunk = null;
+  syncURL();
+  renderShadowing();
+};
+window.toggleShadowRate = () => { State.shadowRate = State.shadowRate === 1.0 ? 0.7 : 1.0; renderShadowing(); };
+window.toggleFullShadow = () => {
+  if (State.shadowFullPlaying) {
+    AudioEngine.stop();
+    State.shadowFullPlaying = false;
+    State.shadowActiveLine = null;
+    renderShadowing();
+    return;
+  }
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId) || SHADOWING_SCRIPTS[0];
+  State.shadowFullPlaying = true;
+  State.shadowLoopLine = null;
+  State.shadowActiveChunk = null;
+  renderShadowing();
+  AudioEngine.playSequence({
+    lines: script.lines,
+    rate: State.shadowRate,
+    onLine: (lineId) => { State.shadowActiveLine = lineId; renderShadowing(); },
+    onComplete: () => { State.shadowFullPlaying = false; State.shadowActiveLine = null; renderShadowing(); }
+  });
+};
+window.playShadowLine = (lineId, loop) => {
+  if (State.shadowActiveLine === lineId && State.shadowLoopLine === (loop ? lineId : null) && !State.shadowFullPlaying) {
+    AudioEngine.stop();
+    State.shadowActiveLine = null;
+    State.shadowLoopLine = null;
+    renderShadowing();
+    return;
+  }
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId);
+  const line = script && script.lines.find(l => l.id === lineId);
+  if (!line) return;
+  State.shadowFullPlaying = false;
+  State.shadowActiveChunk = null;
+  State.shadowLoopLine = loop ? lineId : null;
+  AudioEngine.play({
+    itemId: line.id,
+    text: line.reading || line.japanese,
+    rate: State.shadowRate,
+    loop,
+    onStart: () => { State.shadowActiveLine = lineId; renderShadowing(); },
+    onEnd: () => { State.shadowActiveLine = null; State.shadowLoopLine = null; renderShadowing(); }
+  });
+};
+window.playShadowChunk = (lineId, chunkIdx) => {
+  const script = SHADOWING_SCRIPTS.find(s => s.id === State.shadowId);
+  const line = script && script.lines.find(l => l.id === lineId);
+  if (!line) return;
+  const rdC = (line.reading || line.japanese).split('/').map(s => s.trim());
+  const cKey = `${lineId}_${chunkIdx}`;
+  State.shadowFullPlaying = false;
+  State.shadowLoopLine = null;
+  AudioEngine.play({
+    itemId: `${line.id}_chunk_${chunkIdx + 1}`,
+    text: rdC[chunkIdx] || '',
+    rate: State.shadowRate,
+    onStart: () => { State.shadowActiveLine = lineId; State.shadowActiveChunk = cKey; renderShadowing(); },
+    onEnd: () => { State.shadowActiveChunk = null; State.shadowActiveLine = null; renderShadowing(); }
+  });
+};
+
+let padStrokes = [];
+let padActiveStroke = null;
+let padDrawing = false;
+let padPenWidth = 4;
+
+function initDictationQueue(poolKey) {
+  State.dictPool = poolKey;
+  let items = GREETINGS;
+  if (poolKey === 'all') items = ALL_ITEMS;
+  else if (poolKey !== 'greetings') items = VOCAB_ITEMS.filter(v => v.chapter === poolKey);
+  if (!items.length) items = GREETINGS;
+  State.dictQueue = [...items].sort(() => Math.random() - 0.5);
+  State.dictIndex = 0;
+  State.dictRevealed = false;
+  State.dictTypedValue = '';
+  State.dictTypeResult = null;
+  padStrokes = [];
+}
+
+function updateDictPlayButton() {
+  const btn = document.getElementById('dict-play-btn');
+  const item = State.dictQueue[State.dictIndex];
+  if (!btn || !item) return;
+  const isPlaying = State.playingId === item.id;
+  btn.textContent = isPlaying ? '■ Stop' : '▶ Play Audio';
+  btn.className = `rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm ${isPlaying ? 'bg-sakura' : 'bg-indigoJp'}`;
+}
+
+function renderDictation() {
+  if (!State.dictQueue.length) initDictationQueue(State.dictPool);
+  const item = State.dictQueue[State.dictIndex];
+  const main = document.getElementById('app-main');
+  const isPlaying = State.playingId === item.id;
+
+  const poolOpts = [
+    `<option value="greetings" ${State.dictPool === 'greetings' ? 'selected' : ''}>Level 0 · Greetings (${GREETINGS.length})</option>`,
+    ...VOCAB_CHAPTERS.map(c => `<option value="${c.id}" ${State.dictPool === c.id ? 'selected' : ''}>Ch ${c.id} · ${c.title}</option>`),
+    `<option value="all" ${State.dictPool === 'all' ? 'selected' : ''}>All Book Audio (${ALL_ITEMS.length})</option>`
+  ].join('');
+
+  main.innerHTML = `
+    <section class="space-y-4">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Primary Practice · Listen &amp; Write Dictation</span>
+            <h2 class="text-lg font-bold text-indigoJp">Audio Dictation Studio</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="dict-pool-select" class="rounded-xl border border-borderSubtle bg-washi px-3 py-2 text-xs font-semibold text-indigoJp">${poolOpts}</select>
+            <span class="rounded-xl bg-washi px-3 py-2 text-xs font-semibold text-indigoJp ring-1 ring-borderSubtle">Card ${State.dictIndex + 1} / ${State.dictQueue.length}</span>
+          </div>
+        </div>
+        <div class="mt-4 rounded-2xl border border-indigoJp/15 bg-gradient-to-br from-washi to-white p-4">
+          <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="rounded-full bg-indigoJp px-2.5 py-0.5 text-[11px] font-semibold text-white">🔊 Japanese Hidden</span>
+                <button type="button" onclick="toggleDictHint()" class="text-xs font-semibold text-muted hover:text-indigoJp">${State.dictHint ? 'Hide Hint' : 'Show Hint'}</button>
+              </div>
+              ${State.dictHint ? `
+                <p class="pt-1 text-base font-bold text-indigoJp">${esc(item.english)}</p>
+                <p class="text-xs text-muted"><span class="font-bold text-goldJp">✦</span> ${esc(item.hinglish)}</p>
+              ` : `<p class="pt-1 text-sm italic text-muted">Pure listening mode — press Play and write what you hear!</p>`}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="dict-play-btn" type="button" onclick="playDictAudio()" class="rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-sm ${isPlaying ? 'bg-sakura' : 'bg-indigoJp'}">${isPlaying ? '■ Stop' : '▶ Play Audio'}</button>
+              <button type="button" onclick="toggleDictRate()" class="rounded-xl border px-2.5 py-2.5 text-xs font-semibold ${State.dictRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">${State.dictRate === 0.7 ? '0.7x' : '1.0x'}</button>
+              <button type="button" onclick="toggleDictLoop()" class="rounded-xl border px-2.5 py-2.5 text-xs font-semibold ${State.dictLoop ? 'border-sakura bg-sakuraSoft text-sakura' : 'border-borderSubtle bg-washi text-muted'}">🔁</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 lg:hidden">
+        <button type="button" onclick="setDictMobileTab('handwrite')" class="rounded-xl border py-2.5 text-xs font-bold ${State.dictMobileTab === 'handwrite' ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-white text-indigoJp'}">✍️ Handwriting Pad</button>
+        <button type="button" onclick="setDictMobileTab('type')" class="rounded-xl border py-2.5 text-xs font-bold ${State.dictMobileTab === 'type' ? 'border-indigoJp bg-indigoJp text-white' : 'border-borderSubtle bg-white text-indigoJp'}">⌨️ Type Answer</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5 ${State.dictMobileTab === 'type' ? 'block' : 'hidden lg:block'}">
+          <h3 class="mb-1 text-sm font-bold text-indigoJp">Option A · Type Answer</h3>
+          <p class="mb-3 text-xs text-muted">Accepts <strong>Hiragana</strong>, <strong>Kanji</strong>, or <strong>Romaji</strong> (e.g. <code class="font-mono text-indigoJp">arigatou</code>).</p>
+          <form id="dict-type-form" class="space-y-3">
+            <input id="dict-type-input" type="text" value="${esc(State.dictTypedValue)}" placeholder="Type what you heard..." class="w-full rounded-xl border border-borderSubtle bg-washi px-4 py-3 font-jp text-base text-ink focus:border-indigoJp focus:bg-white focus:outline-none" />
+            <button type="submit" class="w-full rounded-xl bg-indigoJp py-2.5 text-sm font-bold text-white hover:bg-indigoJpDark">Check Typed Answer</button>
+          </form>
+          <div id="dict-type-feedback" class="mt-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5 ${State.dictMobileTab === 'handwrite' ? 'block' : 'hidden lg:block'}">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-indigoJp">Option B · Handwriting Pad</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="togglePadPen()" id="pad-pen-btn" class="rounded-md border border-borderSubtle bg-washi px-2 py-1 text-[11px] font-semibold text-indigoJp">${padPenWidth === 4 ? 'Fine' : 'Brush'}</button>
+              <button type="button" onclick="undoPad()" class="rounded-md border border-borderSubtle bg-white px-2 py-1 text-[11px] font-semibold text-indigoJp">↶ Undo</button>
+              <button type="button" onclick="clearPad()" class="rounded-md border border-borderSubtle bg-white px-2 py-1 text-[11px] font-semibold text-sakura">✕ Clear</button>
+            </div>
+          </div>
+          <div id="pad-wrap" class="relative overflow-hidden rounded-xl border-2 border-dashed border-borderSubtle bg-washi">
+            <canvas id="handwriting-canvas" style="touch-action:none" class="block w-full cursor-crosshair select-none"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="dict-reveal-box" class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5"></div>
+    </section>
+  `;
+
+  document.getElementById('dict-pool-select').addEventListener('change', (e) => {
+    AudioEngine.stop();
+    State.playingId = null;
+    initDictationQueue(e.target.value);
+    renderDictation();
+  });
+
+  document.getElementById('dict-type-input').addEventListener('input', (e) => {
+    State.dictTypedValue = e.target.value;
+  });
+
+  document.getElementById('dict-type-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('dict-type-input').value;
+    State.dictTypedValue = val;
+    if (!val.trim()) return;
+    State.dictTypeResult = checkDictationAnswer(val, item) ? 'correct' : 'wrong';
+    State.dictRevealed = true;
+    renderDictFeedbackAndReveal();
+  });
+
+  renderDictFeedbackAndReveal();
+  requestAnimationFrame(setupHandwritingCanvas);
+}
+
+function renderDictFeedbackAndReveal() {
+  const item = State.dictQueue[State.dictIndex];
+  const fb = document.getElementById('dict-type-feedback');
+  if (fb) {
+    if (State.dictTypeResult === 'correct') {
+      fb.innerHTML = `<div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">✅ Spot on! Exact match — compare below and continue.</div>`;
+    } else if (State.dictTypeResult === 'wrong') {
+      fb.innerHTML = `<div class="rounded-xl border border-sakura/30 bg-sakuraSoft px-3.5 py-2.5 text-xs font-semibold text-sakura">❌ Not quite! Compare with the official answer below and practice again.</div>`;
+    } else {
+      fb.innerHTML = '';
+    }
+  }
+
+  const box = document.getElementById('dict-reveal-box');
+  if (!box) return;
+  if (!State.dictRevealed) {
+    box.innerHTML = `
+      <div class="flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <p class="text-xs text-muted">Finished writing or typing? Reveal the official Japanese text to compare.</p>
+        <button type="button" onclick="revealDictAnswer()" class="w-full rounded-xl bg-sakura px-5 py-3 text-sm font-bold text-white shadow-sm sm:w-auto">👁 Reveal Answer &amp; Compare</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="space-y-4">
+        <div class="flex flex-col items-start justify-between gap-3 rounded-xl border border-goldJp/30 bg-goldSoft/40 p-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-goldJp">Official Book Answer</span>
+            ${item.japanese !== item.reading ? `<p class="mt-1 font-jp text-sm font-semibold text-sakura">${esc(item.reading)}</p>` : ''}
+            <p class="font-jp text-3xl font-bold text-indigoJp">${esc(item.japanese)}</p>
+            <p class="mt-1 text-sm font-medium text-muted">${esc(item.romaji)} · <span class="text-ink">${esc(item.english)}</span></p>
+          </div>
+          <div class="text-xs text-muted">Session: <strong class="text-emerald-700">${State.dictStats.gotIt} Got it</strong> · <strong class="text-sakura">${State.dictStats.retry} Retry</strong></div>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <button type="button" onclick="nextDictCard(true)" class="rounded-xl border border-sakura/40 bg-sakuraSoft py-3 text-sm font-bold text-sakura hover:bg-sakura hover:text-white">↺ Practice Again (Re-queue)</button>
+          <button type="button" onclick="nextDictCard(false)" class="rounded-xl bg-indigoJp py-3 text-sm font-bold text-white hover:bg-indigoJpDark">✓ Got it! Next Card →</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function drawCanvas() {
+  const canvas = document.getElementById('handwriting-canvas');
+  if (!canvas || !canvas.width) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.width / dpr;
+  const h = canvas.height / dpr;
+
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#fdfbf5';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#d7dee9';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10);
+  ctx.moveTo(10, h / 2); ctx.lineTo(w - 10, h / 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const all = padActiveStroke ? [...padStrokes, padActiveStroke] : padStrokes;
+  for (const s of all) {
+    if (!s.pts.length) continue;
+    ctx.strokeStyle = '#233352';
+    ctx.fillStyle = '#233352';
+    ctx.lineWidth = s.w;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.pts.length === 1) {
+      ctx.beginPath(); ctx.arc(s.pts[0].x, s.pts[0].y, s.w / 2, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(s.pts[0].x, s.pts[0].y);
+      for (let i = 1; i < s.pts.length - 1; i++) {
+        const mx = (s.pts[i].x + s.pts[i + 1].x) / 2;
+        const my = (s.pts[i].y + s.pts[i + 1].y) / 2;
+        ctx.quadraticCurveTo(s.pts[i].x, s.pts[i].y, mx, my);
+      }
+      const last = s.pts[s.pts.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function setupHandwritingCanvas() {
+  const canvas = document.getElementById('handwriting-canvas');
+  const wrap = document.getElementById('pad-wrap');
+  if (!canvas || !wrap) return;
+  const rect = wrap.getBoundingClientRect();
+  if (rect.width < 10) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = rect.width;
+  const cssH = 225;
+  canvas.width = Math.floor(cssW * dpr);
+  canvas.height = Math.floor(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  drawCanvas();
+
+  if (canvas.dataset.bound) return;
+  canvas.dataset.bound = '1';
+
+  const getPt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    padDrawing = true;
+    padActiveStroke = { w: padPenWidth, pts: [getPt(e)] };
+    drawCanvas();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!padDrawing || !padActiveStroke) return;
+    e.preventDefault();
+    padActiveStroke.pts.push(getPt(e));
+    drawCanvas();
+  });
+  const endDraw = () => {
+    if (!padDrawing) return;
+    padDrawing = false;
+    if (padActiveStroke && padActiveStroke.pts.length) padStrokes.push(padActiveStroke);
+    padActiveStroke = null;
+    drawCanvas();
+  };
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+}
+
+window.addEventListener('resize', () => { if (State.tab === 'dictation') setupHandwritingCanvas(); });
+window.togglePadPen = () => { padPenWidth = padPenWidth === 4 ? 6 : 4; const b = document.getElementById('pad-pen-btn'); if (b) b.textContent = padPenWidth === 4 ? 'Fine' : 'Brush'; };
+window.undoPad = () => { padStrokes.pop(); drawCanvas(); };
+window.clearPad = () => { padStrokes = []; drawCanvas(); };
+window.toggleDictHint = () => { State.dictHint = !State.dictHint; renderDictation(); };
+window.setDictMobileTab = (t) => { State.dictMobileTab = t; renderDictation(); };
+window.revealDictAnswer = () => { State.dictRevealed = true; renderDictFeedbackAndReveal(); };
+window.playDictAudio = () => {
+  const item = State.dictQueue[State.dictIndex];
+  if (!item) return;
+  if (State.playingId === item.id) { AudioEngine.stop(); State.playingId = null; updateDictPlayButton(); return; }
+  AudioEngine.play({
+    itemId: item.id,
+    text: item.reading || item.japanese,
+    rate: State.dictRate,
+    loop: State.dictLoop,
+    onStart: () => { State.playingId = item.id; updateDictPlayButton(); },
+    onEnd: () => { if (State.playingId === item.id) { State.playingId = null; updateDictPlayButton(); } }
+  });
+};
+window.toggleDictRate = () => { State.dictRate = State.dictRate === 1.0 ? 0.7 : 1.0; renderDictation(); };
+window.toggleDictLoop = () => { State.dictLoop = !State.dictLoop; renderDictation(); };
+window.nextDictCard = (requeue) => {
+  AudioEngine.stop();
+  State.playingId = null;
+  const current = State.dictQueue[State.dictIndex];
+  if (requeue) {
+    State.dictQueue.push(current);
+    State.dictStats.retry += 1;
+  } else {
+    State.dictStats.gotIt += 1;
+    State.mastered.add(current.id);
+    saveMastered();
+  }
+  State.dictIndex = (State.dictIndex + 1) % State.dictQueue.length;
+  State.dictRevealed = false;
+  State.dictTypedValue = '';
+  State.dictTypeResult = null;
+  padStrokes = [];
+  renderDictation();
+  setTimeout(() => { window.playDictAudio(); }, 250);
+};
+
+function buildQuizQuestion(autoPlay) {
+  let pool = ALL_ITEMS;
+  if (State.quizPool === 'greetings') pool = GREETINGS;
+  else if (State.quizPool !== 'all') pool = VOCAB_ITEMS.filter(v => v.chapter === State.quizPool);
+  if (pool.length < 4) pool = ALL_ITEMS;
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const target = shuffled[0];
+  const options = [target, ...shuffled.slice(1, 4)].sort(() => Math.random() - 0.5);
+  State.quizQ = { target, options };
+  State.quizPicked = null;
+
+  if (autoPlay) {
+    AudioEngine.play({ itemId: target.id, text: target.reading || target.japanese, rate: State.quizRate });
+  }
+}
+
+function renderQuiz() {
+  if (!State.quizQ) buildQuizQuestion(false);
+  const { target, options } = State.quizQ;
+  const st = State.quizStats;
+  const acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+
+  const poolOpts = [
+    `<option value="all" ${State.quizPool === 'all' ? 'selected' : ''}>All Book Audio (${ALL_ITEMS.length})</option>`,
+    `<option value="greetings" ${State.quizPool === 'greetings' ? 'selected' : ''}>Level 0 · Greetings</option>`,
+    ...VOCAB_CHAPTERS.map(c => `<option value="${c.id}" ${State.quizPool === c.id ? 'selected' : ''}>Ch ${c.id} · ${c.title}</option>`)
+  ].join('');
+
+  const cardsHtml = options.map(opt => {
+    const picked = State.quizPicked === opt.id;
+    const isT = opt.id === target.id;
+    let cls = 'border-borderSubtle bg-washi/60 hover:border-indigoJp hover:bg-white';
+    let badge = '';
+    if (State.quizPicked) {
+      if (isT) { cls = 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200'; badge = '✅'; }
+      else if (picked) { cls = 'border-sakura bg-sakuraSoft ring-2 ring-sakura/20'; badge = '❌'; }
+      else { cls = 'border-borderSubtle/60 bg-washi/40 opacity-55'; }
+    }
+    return `
+      <button type="button" onclick="pickQuizOption('${opt.id}')" ${State.quizPicked ? 'disabled' : ''} class="flex flex-col items-start rounded-xl border p-4 text-left transition ${cls}">
+        <div class="flex w-full items-start justify-between gap-2">
+          <div>
+            <p class="font-jp text-lg font-bold text-indigoJp">${esc(opt.japanese)}</p>
+            ${State.showRomaji ? `<p class="text-xs font-medium text-muted">${esc(opt.romaji)}</p>` : ''}
+          </div>
+          <span class="text-base">${badge}</span>
+        </div>
+        <p class="mt-2 text-sm font-semibold text-ink">${esc(opt.english)}</p>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('app-main').innerHTML = `
+    <section class="space-y-5">
+      <div class="rounded-2xl border border-borderSubtle bg-white p-4 shadow-editorial sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sakura">Listening Comprehension Drill</span>
+            <h2 class="text-lg font-bold text-indigoJp">Quick Listening Quiz</h2>
+          </div>
+          <select id="quiz-pool-select" class="rounded-xl border border-borderSubtle bg-washi px-3 py-2 text-xs font-semibold text-indigoJp">${poolOpts}</select>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🔥 Streak</div><div class="mt-0.5 text-xl font-bold text-indigoJp">${st.streak}</div></div>
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🎯 Accuracy</div><div class="mt-0.5 text-xl font-bold text-indigoJp">${acc}%</div></div>
+          <div class="rounded-xl border border-borderSubtle bg-washi p-3"><div class="text-xs font-medium text-muted">🏆 Best</div><div class="mt-0.5 text-xl font-bold text-goldJp">${st.best}</div></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center rounded-2xl border border-borderSubtle bg-white p-5 text-center shadow-editorial sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted">Listen carefully &amp; tap the matching card</p>
+        <div class="mt-4 flex items-center gap-2.5">
+          <button type="button" onclick="playQuizPrompt()" class="rounded-2xl bg-indigoJp px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-indigoJpDark sm:text-base">🔊 Play Audio Clip</button>
+          <button type="button" onclick="toggleQuizRate()" class="rounded-xl border px-3.5 py-3.5 text-xs font-bold ${State.quizRate === 0.7 ? 'border-goldJp bg-goldSoft text-goldJp' : 'border-borderSubtle bg-washi text-indigoJp'}">${State.quizRate === 0.7 ? '0.7x' : '1.0x'}</button>
+        </div>
+        <div class="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">${cardsHtml}</div>
+        ${State.quizPicked ? `
+          <div class="mt-6 flex w-full flex-col items-center justify-between gap-3 rounded-xl border border-borderSubtle bg-washi p-3.5 sm:flex-row">
+            <p class="text-left text-xs text-ink"><strong class="text-indigoJp">Hinglish Note:</strong> ${esc(target.hinglish)}</p>
+            <button type="button" onclick="nextQuizQuestion()" class="w-full shrink-0 rounded-xl bg-sakura px-5 py-2.5 text-sm font-bold text-white sm:w-auto">Next Question →</button>
+          </div>
+        ` : ''}
+      </div>
+    </section>
+  `;
+
+  document.getElementById('quiz-pool-select').addEventListener('change', (e) => {
+    State.quizPool = e.target.value;
+    buildQuizQuestion(false);
+    renderQuiz();
+  });
+}
+
+window.playQuizPrompt = () => {
+  if (!State.quizQ) return;
+  const t = State.quizQ.target;
+  AudioEngine.play({ itemId: t.id, text: t.reading || t.japanese, rate: State.quizRate });
+};
+window.toggleQuizRate = () => { State.quizRate = State.quizRate === 1.0 ? 0.7 : 1.0; renderQuiz(); };
+window.pickQuizOption = (id) => {
+  if (State.quizPicked || !State.quizQ) return;
+  State.quizPicked = id;
+  const ok = id === State.quizQ.target.id;
+  State.quizStats.answered += 1;
+  if (ok) {
+    State.quizStats.correct += 1;
+    State.quizStats.streak += 1;
+    if (State.quizStats.streak > State.quizStats.best) {
+      State.quizStats.best = State.quizStats.streak;
+      saveJSON('takumi_n5_best_v1', State.quizStats.best);
+    }
+  } else {
+    State.quizStats.streak = 0;
+  }
+  renderQuiz();
+};
+window.nextQuizQuestion = () => { buildQuizQuestion(true); renderQuiz(); };
+
+function renderMain() {
+  if (State.tab === 'browse') renderBrowseShell();
+  else if (State.tab === 'kana') renderKana();
+  else if (State.tab === 'shadowing') renderShadowing();
+  else if (State.tab === 'dictation') renderDictation();
+  else if (State.tab === 'quiz') renderQuiz();
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+}
+
+document.getElementById('copy-qr-btn').addEventListener('click', async () => {
+  const lbl = document.getElementById('copy-qr-label');
+  const urlToCopy = location.href;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(urlToCopy);
+    } else {
+      copyTextFallback(urlToCopy);
+    }
+  } catch {
+    copyTextFallback(urlToCopy);
+  }
+  lbl.textContent = 'Copied!';
+  setTimeout(() => { lbl.textContent = 'QR Link'; }, 1800);
+});
+
+updateHeaderProgress();
+syncURL();
+renderNav();
+renderMain();
 </script>
 </body>
 </html>
+```
